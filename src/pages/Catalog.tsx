@@ -1,5 +1,5 @@
 import { SiteHeader } from "@/components/home/SiteHeader";
-import { Hero } from "@/components/home/Hero";
+
 import { RunningText } from "@/components/home/RunningText";
 import { About } from "@/components/home/About";
 import { Process } from "@/components/home/Process";
@@ -15,7 +15,7 @@ export function Catalog() {
     <div id="top" className="min-h-screen bg-paper text-ink">
       <SiteHeader />
       <main>
-        <Hero />
+      
         <WorksShowcase />
         <RunningText />
         <About />

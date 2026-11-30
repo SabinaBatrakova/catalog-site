@@ -1,79 +1,18 @@
-import { Sticker } from "@/components/ui/Sticker";
-import { contacts } from "@/lib/contacts";
-
 const services = ["Сайты", "Лендинги", "Визитки", "Каталоги"];
+const band = [...services, ...services, ...services];
 
 export function Hero() {
   return (
-    <section className="px-7 pb-16 pt-6 md:pt-10">
-      <div className="relative">
-        <h1 className="font-display text-[56px] font-semibold uppercase leading-[0.92] tracking-tight md:text-[88px]">
-          <span className="block">Сайты</span>
-          <span className="block">по вашим</span>
-          <span className="block">меркам</span>
-        </h1>
-
-        <div className="absolute right-4 top-24 md:right-12 md:top-20">
-          <Sticker
-            href={contacts[0].href}
-            tone="accent"
-            shape="b"
-            tilt="-rotate-12"
-          >
-            Написать ↗
-          </Sticker>
-        </div>
-      </div>
-
-      <div className="mt-12 flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-        <ul className="font-narrow font-serif text-[32px] leading-[0.98] tracking-tight md:text-[40px]">
-          {services.map((service) => (
-            <li key={service}>{service}</li>
-          ))}
-        </ul>
-
-        <div className="relative ml-14 w-[230px] md:ml-0 md:mr-10">
-          <a
-            href="#works"
-            aria-label="К работам"
-            className="absolute -left-14 top-0 z-10 h-[92px] w-[92px]"
-          >
-            <svg
-              viewBox="0 0 92 92"
-              aria-hidden="true"
-              className="h-full w-full animate-[spin_14s_linear_infinite]"
-            >
-              <defs>
-                <path
-                  id="works-circle"
-                  d="M46,46 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"
-                />
-              </defs>
-              <text
-                className="fill-ink font-display"
-                fontSize="11"
-                letterSpacing="2.6"
-              >
-                <textPath href="#works-circle">
-                  РАБОТЫ · РАБОТЫ · РАБОТЫ ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-lg">
-              ↓
+    <section>
+      <p className="sr-only">Услуги: {services.join(", ")}</p>
+      <div aria-hidden="true" className="overflow-hidden bg-accent py-4 text-paper">
+        <div className="flex w-max animate-[marquee_30s_linear_infinite] whitespace-nowrap font-display text-[26px] uppercase tracking-wide motion-reduce:animate-none md:text-[30px]">
+          {[...band, ...band].map((service, i) => (
+            <span key={i} className="flex items-center">
+              {service}
+              <span className="mx-5">✳</span>
             </span>
-          </a>
-
-          <div className="mt-6 rotate-3 border-[1.5px] border-ink bg-paper p-2 pb-7">
-            <div className="relative h-[132px] w-full overflow-hidden">
-              <iframe
-                src="/templates/tennis-1"
-                title="Превью работы"
-                scrolling="no"
-                className="pointer-events-none absolute left-0 top-0 h-[800px] w-[1280px] origin-top-left scale-[0.165]"
-              />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
