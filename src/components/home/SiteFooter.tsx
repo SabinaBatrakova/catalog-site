@@ -32,44 +32,48 @@ export function SiteFooter() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
+      // если браузер не дал скопировать — открываем почтовую программу
       window.location.href = `mailto:${email}`;
     }
   };
 
   return (
-    <footer
-      id="footer"
-      className="flex min-h-svh flex-col border-t border-line px-7 pt-40"
-    >
-      <div className="flex flex-1 flex-col justify-center">
-        <Reveal>
+    <footer id="footer" className="border-t border-line px-7">
+      <div className="mx-auto flex max-w-[960px] flex-col items-center py-24 text-center md:py-32">
+        <Reveal className="flex flex-col items-center">
           <p className={label}>Связь</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href={`mailto:${email}`}
-              className="break-all font-serif text-[22px] leading-none sm:text-[30px] md:text-[40px]"
-            >
-              {email}
-            </a>
+          <h2 className="mt-3 font-serif text-[36px] leading-[1.1] tracking-tight md:text-[52px]">
+            Напишите мне
+          </h2>
+          <p className="mt-3 max-w-[420px] font-serif text-[16px] leading-[1.6] text-muted">
+            Расскажите о своей идее — отвечу и предложу, с чего начать.
+          </p>
+
+          <div className="mt-8">
             <Sticker
               onClick={copyEmail}
               shape="a"
-              tilt="-rotate-[8deg]"
+              tilt="-rotate-[6deg]"
               icon={<CopyIcon />}
             >
-              {copied ? "Скопировано ✓" : "Копировать"}
+              {copied ? "Скопировано ✓" : "Скопировать e-mail"}
             </Sticker>
           </div>
+
+          {/* сообщает экранному диктору, что почта скопирована */}
+          <p aria-live="polite" className="sr-only">
+            {copied ? "Адрес почты скопирован" : ""}
+          </p>
         </Reveal>
 
-        <Reveal className="mt-10 flex flex-wrap gap-x-9 gap-y-4">
+        <Reveal className="mt-10 flex flex-wrap justify-center gap-x-9 gap-y-4">
           {contacts.map((c) => (
             <a
               key={c.label}
               href={c.href}
               target="_blank"
               rel="noreferrer"
-              className={`${label} border-b-[1.5px] border-ink pb-0.5`}
+              className={`${label} border-b-[1.5px] border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent`}
             >
               {c.label} ↗
             </a>
@@ -77,12 +81,12 @@ export function SiteFooter() {
         </Reveal>
       </div>
 
-      <div className="flex items-center justify-between py-14">
+      <div className="mx-auto flex max-w-[960px] items-center justify-between border-t border-line py-8">
         <span className={label}>© 2026 Сабина</span>
         <a
           href="#top"
           aria-label="Наверх"
-          className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink"
+          className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors hover:border-accent hover:text-accent"
         >
           ↑
         </a>
