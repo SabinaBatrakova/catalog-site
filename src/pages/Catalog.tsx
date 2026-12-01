@@ -14,7 +14,8 @@ export function Catalog() {
       <SiteHeader />
       <main>
         <WorksShowcase />
-
+        <About />
+        <Process />
         <WorksGrid />
         {availableServices.map((service) => (
           <ServiceShowcase
@@ -24,8 +25,6 @@ export function Catalog() {
           />
         ))}
         <SoonServices />
-        <About />
-        <Process />
       </main>
       <SiteFooter />
     </div>

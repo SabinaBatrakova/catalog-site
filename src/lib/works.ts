@@ -39,6 +39,7 @@ export type Work = {
   packages?: Package[];
   screenshots?: Screenshot[];
   lighthouse?: Lighthouse;
+  soon?: boolean; // проект в работе: заглушка вместо сайта, без ссылки
 };
 
 export const works: Work[] = [
@@ -158,6 +159,7 @@ export const works: Work[] = [
     time: "в процессе",
     href: "https://ipodo.me",
     external: true,
+    soon: true,
     image: "/works/work-ipodo.webp",
   },
 ];
