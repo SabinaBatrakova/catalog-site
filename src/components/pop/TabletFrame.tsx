@@ -1,8 +1,11 @@
+import type { ReactNode } from "react";
 import type { Work } from "@/lib/works";
 import { useElementWidth } from "@/lib/useElementWidth";
 
 type TabletFrameProps = {
-  work: Work;
+  work?: Work; // сайт, который показать на экране
+  children?: ReactNode; // или своё содержимое экрана вместо сайта (рисуется на 1180px)
+  overlay?: ReactNode; // слой поверх сайта: чат, уведомления (рисуется на 1180px)
   width?: number; // МАКСИМАЛЬНАЯ ширина планшета, px
   className?: string;
 };
@@ -14,7 +17,13 @@ const SCREEN = { left: 1.84, top: 2.94, width: 96.5, height: 94.81 };
 
 const VIEWPORT = 1180; // ширина iPad в горизонтальном положении
 
-export function TabletFrame({ work, width = 640, className = "" }: TabletFrameProps) {
+export function TabletFrame({
+  work,
+  children,
+  overlay,
+  width = 640,
+  className = "",
+}: TabletFrameProps) {
   const { ref, width: measured } = useElementWidth<HTMLDivElement>();
 
   // пока ширина ещё не измерена (первый кадр) — берём максимальную
@@ -23,6 +32,13 @@ export function TabletFrame({ work, width = 640, className = "" }: TabletFramePr
   const screenW = (realW * SCREEN.width) / 100;
   const screenH = (realH * SCREEN.height) / 100;
   const scale = screenW / VIEWPORT;
+
+  // «сцена» размером с экран iPad, уменьшенная под реальный планшет
+  const stage = {
+    width: VIEWPORT,
+    height: screenH / scale,
+    transform: `scale(${scale})`,
+  };
 
   return (
     <div
@@ -41,7 +57,11 @@ export function TabletFrame({ work, width = 640, className = "" }: TabletFramePr
           borderRadius: "4% / 6%",
         }}
       >
-        {work.previewSrc ? (
+        {children ? (
+          <div className="absolute left-0 top-0 origin-top-left" style={stage}>
+            {children}
+          </div>
+        ) : work?.previewSrc ? (
           <iframe
             src={work.previewSrc}
             title={`Превью: ${work.title}`}
@@ -49,13 +69,9 @@ export function TabletFrame({ work, width = 640, className = "" }: TabletFramePr
             loading="lazy"
             scrolling="no"
             className="pointer-events-none origin-top-left border-0"
-            style={{
-              width: VIEWPORT,
-              height: screenH / scale,
-              transform: `scale(${scale})`,
-            }}
+            style={stage}
           />
-        ) : work.image ? (
+        ) : work?.image ? (
           <img
             src={work.image}
             alt={`Скриншот: ${work.title}`}
@@ -64,6 +80,16 @@ export function TabletFrame({ work, width = 640, className = "" }: TabletFramePr
           />
         ) : (
           <div className="h-full w-full bg-[#f5f5f7]" />
+        )}
+
+        {/* слой поверх сайта */}
+        {overlay && (
+          <div
+            className="pointer-events-none absolute left-0 top-0 origin-top-left"
+            style={stage}
+          >
+            {overlay}
+          </div>
         )}
       </div>
 

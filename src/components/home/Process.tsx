@@ -97,38 +97,40 @@ function StepCard({ step }: { step: Step }) {
 export function Process() {
   return (
     <section id="process" className="scroll-mt-16 px-7 py-24 md:py-32">
-      <Reveal>
-        <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-          Процесс
-        </p>
-        <h2 className="mt-3 font-display text-[46px] font-semibold uppercase leading-[0.92] md:text-[64px]">
-          Как я работаю
-        </h2>
-      </Reveal>
+      <div className="mx-auto max-w-[1100px]">
+        <Reveal className="text-center">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
+            Процесс
+          </p>
+          <h2 className="mt-3 font-display text-[46px] font-semibold uppercase leading-[0.92] md:text-[64px]">
+            Как я работаю
+          </h2>
+        </Reveal>
 
-      <ol className="mt-16 grid gap-0 md:grid-cols-3 md:gap-8">
-        {steps.map((step, i) => (
-          <li key={step.sticker} className="relative">
-            <Reveal delay={i * 150}>
-              <StepCard step={step} />
-            </Reveal>
+        <ol className="mt-16 grid gap-0 md:grid-cols-3 md:gap-12">
+          {steps.map((step, i) => (
+            <li key={step.sticker} className="relative">
+              <Reveal delay={i * 150}>
+                <StepCard step={step} />
+              </Reveal>
 
-            {i < steps.length - 1 && (
-              <>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-11 top-24 hidden md:block"
-                >
-                  <Arrow />
-                </div>
-                <div className="flex justify-center py-6 md:hidden">
-                  <Arrow className="rotate-90" />
-                </div>
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
+              {i < steps.length - 1 && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-[54px] top-24 hidden md:block"
+                  >
+                    <Arrow />
+                  </div>
+                  <div className="flex justify-center py-6 md:hidden">
+                    <Arrow className="rotate-90" />
+                  </div>
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

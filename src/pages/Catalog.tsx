@@ -5,8 +5,6 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 import { WorksShowcase } from "@/components/pop/WorksShowcase";
 import { WorksGrid } from "@/components/pop/WorksGrid";
 import { ServiceShowcase } from "@/components/pop/ServiceShowcase";
-import { availableServices } from "@/lib/services";
-import { SoonServices } from "@/components/pop/SoonServices";
 
 export function Catalog() {
   return (
@@ -14,17 +12,10 @@ export function Catalog() {
       <SiteHeader />
       <main>
         <WorksShowcase />
+        <WorksGrid />
+        <ServiceShowcase />
         <About />
         <Process />
-        <WorksGrid />
-        {availableServices.map((service) => (
-          <ServiceShowcase
-            key={service.id}
-            service={service}
-            button="Хочу витрину"
-          />
-        ))}
-        <SoonServices />
       </main>
       <SiteFooter />
     </div>

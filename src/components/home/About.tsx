@@ -11,16 +11,19 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-16 px-7 py-24 md:py-32">
       <div className="mx-auto max-w-[960px]">
-        <Reveal>
+        <Reveal className="text-center">
           <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
             Обо мне
           </p>
+          <h2 className="mx-auto mt-3 max-w-[900px] font-display text-[40px] font-semibold uppercase leading-[0.92] md:text-[56px]">
+            Создаю сайты, в которых идея встречается с системой
+          </h2>
         </Reveal>
 
-        <div className="mt-8 md:mt-10 md:flex md:items-start md:gap-16">
-          <div className="mb-12 shrink-0 md:mb-0">
+        <div className="mt-14 md:flex md:items-start md:gap-16">
+          <div className="mb-12 flex shrink-0 justify-center md:mb-0 md:block">
             <Reveal>
-              <div className="relative ml-4 w-[170px] -rotate-3 border border-dashed border-steel bg-paper p-2 pb-10 transition-transform duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-[2deg] md:ml-0 md:w-[260px]">
+              <div className="relative w-[200px] -rotate-3 border border-dashed border-steel bg-paper p-2 pb-10 transition-transform duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-[2deg] md:w-[260px]">
                 {photo.src ? (
                   <img
                     src={photo.src}
@@ -50,17 +53,11 @@ export function About() {
           </div>
 
           <div className="max-w-[560px]">
-            <Reveal>
-              <h2 className="font-serif text-[30px] leading-[1.08] tracking-tight md:text-[38px]">
-                Создаю сайты, в которых идея встречается с системой
-              </h2>
-            </Reveal>
-
-            <div className="mt-6 space-y-4 font-serif text-[16px] leading-[1.65]">
+            <div className="space-y-4 font-serif text-[16px] leading-[1.65]">
               <Reveal delay={200}>
                 <p>
-                  Меня зовут Сабина. Я веб-разработчик с инженерным мышлением
-                  и вниманием к визуальной составляющей.
+                  Меня зовут Сабина. Я веб-разработчик с инженерным мышлением и
+                  вниманием к визуальной составляющей.
                 </p>
               </Reveal>
               <Reveal delay={260}>
@@ -79,10 +76,9 @@ export function About() {
               </Reveal>
               <Reveal delay={380}>
                 <p>
-                  Для меня хороший сайт — это не просто визуальная оболочка.
-                  Это продуманная структура, понятная навигация
-                  и функциональность, которая отвечает задачам бизнеса
-                  и потребностям его клиентов.
+                  Для меня хороший сайт — это не просто визуальная оболочка. Это
+                  продуманная структура, понятная навигация и функциональность,
+                  которая отвечает задачам бизнеса и потребностям его клиентов.
                 </p>
               </Reveal>
             </div>
