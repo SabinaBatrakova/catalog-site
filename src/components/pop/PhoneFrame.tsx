@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import type { Work } from "@/lib/works";
 
 type PhoneFrameProps = {
-  work: Work;
+  work?: Work; // работа, которую показать на экране
+  children?: ReactNode; // или своё содержимое экрана (например, заглушка)
   width?: number; // ширина телефона на странице, px (высота считается сама)
   className?: string;
 };
@@ -14,12 +16,20 @@ const SCREEN = { left: 6.25, top: 2.34, width: 87.86, height: 94.08 };
 const VIEWPORT = 390; // ширина настоящего телефона (iPhone)
 const SAFE_TOP = 0.055; // полоска сверху под «чёлкой» — доля высоты экрана
 
-export function PhoneFrame({ work, width = 240, className = "" }: PhoneFrameProps) {
+export function PhoneFrame({
+  work,
+  children,
+  width = 240,
+  className = "",
+}: PhoneFrameProps) {
   const height = (width * FRAME_H) / FRAME_W;
   const screenW = (width * SCREEN.width) / 100;
   const screenH = (height * SCREEN.height) / 100;
   const safeTop = screenH * SAFE_TOP;
   const scale = screenW / VIEWPORT;
+
+  // мобильный скриншот, если есть — он важнее живого сайта и десктопной картинки
+  const mobileShot = work?.screenshots?.find((s) => s.device === "mobile");
 
   return (
     <div className={`relative shrink-0 ${className}`} style={{ width, height }}>
@@ -37,7 +47,16 @@ export function PhoneFrame({ work, width = 240, className = "" }: PhoneFrameProp
         <div className="shrink-0" style={{ height: safeTop }} />
 
         <div className="relative flex-1 overflow-hidden">
-          {work.previewSrc ? (
+          {children ? (
+            children
+          ) : mobileShot ? (
+            <img
+              src={mobileShot.src}
+              alt={`Скриншот: ${work?.title ?? ""}`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          ) : work?.previewSrc ? (
             <iframe
               src={work.previewSrc}
               title={`Превью: ${work.title}`}
@@ -51,7 +70,7 @@ export function PhoneFrame({ work, width = 240, className = "" }: PhoneFrameProp
                 transform: `scale(${scale})`,
               }}
             />
-          ) : work.image ? (
+          ) : work?.image ? (
             <img
               src={work.image}
               alt={`Скриншот: ${work.title}`}

@@ -125,11 +125,23 @@ export const works: Work[] = [
     stack: ["TODO"],
     features: ["Семинары", "Запись"],
     ai: null,
-    languages: "TODO",
+    languages: "RU · SR",
     time: "TODO",
     href: "https://ipodoexpertlab.com",
     external: true,
-    image: "/works/ipodoexpertlab.webp",
+    image: "/works/ipodoexpertlab.webp", // десктоп — для карточки в сетке
+    screenshots: [
+      {
+        src: "/works/ipodo-expert-lab-mobile-ru.webp",
+        device: "mobile",
+        label: "Мобильная версия, RU",
+      },
+      {
+        src: "/works/ipodo-expert-lab-mobile-sr.webp",
+        device: "mobile",
+        label: "Мобильная версия, SR",
+      },
+    ],
   },
   {
     id: "ipodo",
