@@ -453,3 +453,15 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes wobble {
+
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+
+  50% {
+    rotate: 0deg;
+  }
+}

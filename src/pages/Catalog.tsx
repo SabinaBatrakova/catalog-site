@@ -1,6 +1,4 @@
 import { SiteHeader } from "@/components/home/SiteHeader";
-
-import { RunningText } from "@/components/home/RunningText";
 import { About } from "@/components/home/About";
 import { Process } from "@/components/home/Process";
 import { SiteFooter } from "@/components/home/SiteFooter";
@@ -15,10 +13,8 @@ export function Catalog() {
     <div id="top" className="min-h-screen bg-paper text-ink">
       <SiteHeader />
       <main>
-      
         <WorksShowcase />
-        <RunningText />
-        <About />
+
         <WorksGrid />
         {availableServices.map((service) => (
           <ServiceShowcase
@@ -28,6 +24,7 @@ export function Catalog() {
           />
         ))}
         <SoonServices />
+        <About />
         <Process />
       </main>
       <SiteFooter />

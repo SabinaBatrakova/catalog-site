@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Sticker } from "@/components/ui/Sticker";
 
 type LeadFormProps = {
   button: string; // текст на кнопке
@@ -10,6 +11,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 export function LeadForm({ button, source }: LeadFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const [active, setActive] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); // не перезагружать страницу
@@ -35,20 +37,20 @@ export function LeadForm({ button, source }: LeadFormProps) {
 
   if (status === "sent") {
     return (
-      <p className="text-pop-body font-medium text-pop-text">
+      <p className="font-hand text-[30px] font-medium leading-none text-ink">
         Спасибо! Скоро напишу вам.
       </p>
     );
   }
 
   return (
-    <div className="flex w-full max-w-[440px] flex-col items-center gap-2">
+    <div className="flex w-full max-w-[480px] flex-col items-center gap-3">
       <form
         name="lead"
         method="POST"
         data-netlify="true"
         onSubmit={handleSubmit}
-        className="flex w-full items-center gap-2 rounded-full border border-pop-line bg-white py-1.5 pr-1.5 pl-5"
+        className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4"
       >
         <input type="hidden" name="form-name" value="lead" />
         <input type="hidden" name="source" value={source} />
@@ -61,20 +63,26 @@ export function LeadForm({ button, source }: LeadFormProps) {
           name="contact"
           required
           placeholder="Ваш Telegram или email"
-          className="min-w-0 flex-1 bg-transparent font-pop-input text-sm text-pop-text outline-none placeholder:text-pop-faint"
+          className="min-w-[220px] flex-1 border-b-[1.5px] border-ink bg-transparent pb-2 font-serif text-[16px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
         />
 
         <button
           type="submit"
           disabled={status === "sending"}
-          className="shrink-0 rounded-full bg-pop-accent px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-pop-accent-hover disabled:opacity-60"
+          onMouseEnter={() => setActive(true)}
+          onMouseLeave={() => setActive(false)}
+          onFocus={() => setActive(true)}
+          onBlur={() => setActive(false)}
+          className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:opacity-60"
         >
-          {status === "sending" ? "Отправляю…" : button}
+          <Sticker tone="accent" shape="a" tilt="-rotate-3" active={active}>
+            {status === "sending" ? "Отправляю…" : button}
+          </Sticker>
         </button>
       </form>
 
       {status === "error" && (
-        <p className="text-pop-caption text-red-600">
+        <p className="font-serif text-[14px] text-accent">
           Не получилось отправить. Напишите мне в Telegram.
         </p>
       )}
