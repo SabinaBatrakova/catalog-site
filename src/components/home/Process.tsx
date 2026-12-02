@@ -2,46 +2,42 @@ import { useState } from "react";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import type { StickerShape, StickerTone } from "@/components/ui/Sticker";
+import { homeRu } from "@/content/home";
+import type { ProcessStep } from "@/content/home";
 
-type Step = {
-  sticker: string;
-  title: string;
-  text: string;
+// оформление карточек по порядку: 1-я, 2-я, 3-я
+type StepStyle = {
   tilt: string;
   tone: StickerTone;
   shape: StickerShape;
   stickerTilt: string;
 };
 
-const steps: Step[] = [
+const STYLES: StepStyle[] = [
   {
-    sticker: "Идея",
-    title: "Погружение в задачу",
-    text: "Обсуждаем вашу идею, видение проекта, желаемый функционал и визуальный стиль. Определяем цели и основные задачи сайта.",
     tilt: "-rotate-2",
     tone: "steel",
     shape: "c",
     stickerTilt: "-rotate-[8deg]",
   },
   {
-    sticker: "Структура",
-    title: "Структура и согласование",
-    text: "Создаю каркас сайта: продумываю расположение блоков, логику страниц и путь пользователя. Согласовываем структуру перед переходом к реализации.",
     tilt: "rotate-[1.5deg]",
     tone: "line",
     shape: "b",
     stickerTilt: "rotate-[5deg]",
   },
-  {
-    sticker: "Готово",
-    title: "Реализация и финальная версия",
-    text: "Разрабатываю сайт, проверяю его работу и адаптацию под разные устройства. Вношу согласованные правки и подготавливаю итоговую версию к публикации.",
-    tilt: "-rotate-1",
-    tone: "accent",
-    shape: "a",
-    stickerTilt: "-rotate-6",
-  },
+  { tilt: "-rotate-1", tone: "accent", shape: "a", stickerTilt: "-rotate-6" },
 ];
+
+const t = homeRu.process;
+
+// тексты из home.ts + оформление по номеру карточки
+type Step = ProcessStep & StepStyle;
+
+const steps: Step[] = t.steps.map((text, i) => ({
+  ...text,
+  ...STYLES[i % STYLES.length],
+}));
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -100,11 +96,14 @@ export function Process() {
       <div className="mx-auto max-w-[1100px]">
         <Reveal className="text-center">
           <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-            Процесс
+            {t.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-[46px] font-semibold uppercase leading-[0.92] md:text-[64px]">
-            Как я работаю
+            {t.title}
           </h2>
+          <p className="mx-auto mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
+            {t.intro}
+          </p>
         </Reveal>
 
         <ol className="mt-16 grid gap-0 md:grid-cols-3 md:gap-12">
@@ -130,6 +129,10 @@ export function Process() {
             </li>
           ))}
         </ol>
+
+        <p className="mt-14 text-center font-serif text-[15px] italic text-muted">
+          {t.after}
+        </p>
       </div>
     </section>
   );
