@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import { contacts, email } from "@/lib/contacts";
+import { homeRu } from "@/content/home";
+
+const t = homeRu.footer;
+const year = new Date().getFullYear();
 
 const label = "font-display text-xs font-medium uppercase tracking-[0.08em]";
 
@@ -41,12 +45,15 @@ export function SiteFooter() {
     <footer id="footer" className="border-t border-line px-7">
       <div className="mx-auto flex max-w-[960px] flex-col items-center py-24 text-center md:py-32">
         <Reveal className="flex flex-col items-center">
-          <p className={label}>Связь</p>
+          <p className={label}>{t.eyebrow}</p>
           <h2 className="mt-3 font-serif text-[36px] leading-[1.1] tracking-tight md:text-[52px]">
-            Напишите мне
+            {t.title}
           </h2>
-          <p className="mt-3 max-w-[420px] font-serif text-[16px] leading-[1.6] text-muted">
-            Расскажите о своей идее — отвечу и предложу, с чего начать.
+          <p className="mt-3 max-w-[480px] font-serif text-[16px] leading-[1.6] text-muted">
+            {t.text}
+          </p>
+          <p className="mt-4 font-hand text-[26px] font-medium leading-none text-accent">
+            {t.hand}
           </p>
 
           <div className="mt-8">
@@ -56,13 +63,13 @@ export function SiteFooter() {
               tilt="-rotate-[6deg]"
               icon={<CopyIcon />}
             >
-              {copied ? "Скопировано ✓" : "Скопировать e-mail"}
+              {copied ? t.copied : t.copyEmail}
             </Sticker>
           </div>
 
           {/* сообщает экранному диктору, что почта скопирована */}
           <p aria-live="polite" className="sr-only">
-            {copied ? "Адрес почты скопирован" : ""}
+            {copied ? t.copiedAnnounce : ""}
           </p>
         </Reveal>
 
@@ -82,10 +89,12 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto flex max-w-[960px] items-center justify-between border-t border-line py-8">
-        <span className={label}>© 2026 Сабина</span>
+        <span className={label}>
+          © {year} {t.copyright}
+        </span>
         <a
           href="#top"
-          aria-label="Наверх"
+          aria-label={t.toTop}
           className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors hover:border-accent hover:text-accent"
         >
           ↑

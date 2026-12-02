@@ -9,6 +9,12 @@ export type ProcessStep = {
   text: string;
 };
 
+export type Certificate = {
+  title: string;
+  date: string;
+  href: string;
+};
+
 export type HomeContent = {
   header: {
     menu: MenuItem[];
@@ -58,6 +64,27 @@ export type HomeContent = {
     intro: string;
     steps: ProcessStep[];
     after: string;
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    photoAlt: string;
+    photoCaption: string;
+    paragraphs: string[];
+    hand: string;
+    certificatesTitle: string;
+    certificates: Certificate[];
+  };
+  footer: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    hand: string;
+    copyEmail: string;
+    copied: string;
+    copiedAnnounce: string;
+    copyright: string;
+    toTop: string;
   };
 };
 
@@ -135,5 +162,42 @@ export const homeRu: HomeContent = {
     ],
     after:
       "После запуска передаю доступы и короткую инструкцию. Доработки — по договорённости.",
+  },
+  about: {
+    eyebrow: "Обо мне",
+    title: "Создаю сайты, в которых идея встречается с системой",
+    photoAlt: "Сабина, веб-разработчик",
+    photoCaption: "Сабина",
+    paragraphs: [
+      "Меня зовут Сабина. Больше десяти лет я работала инженером-экологом в нефтяной и автомобильной промышленности — там, где всё держится на системе, расчётах и внимании к деталям.",
+      "В веб-разработку я пришла сама: прошла обучение в RS School, получила сертификаты по JavaScript и React и теперь делаю сайты на React и TypeScript.",
+      "Я не работала в IT-компании и выбрала независимый формат осознанно: сама веду каждый проект от первого разговора до запуска.",
+      "В работе использую ИИ-инструменты для прототипов и проверки идей. Структуру, дизайн и код продумываю и проверяю сама.",
+    ],
+    hand: "Мой подход — соединять логику, эстетику и функциональность, чтобы ваша идея обрела правильную форму.",
+    certificatesTitle: "Сертификаты RS School",
+    certificates: [
+      {
+        title: "JavaScript / Front-end",
+        date: "апрель 2026",
+        href: "https://app.rs.school/certificate/j17sabbv",
+      },
+      {
+        title: "React",
+        date: "июль 2026",
+        href: "https://app.rs.school/certificate/kcdyzo9v",
+      },
+    ],
+  },
+  footer: {
+    eyebrow: "Контакты",
+    title: "У каждой хорошей идеи есть продолжение",
+    text: "Расскажите немного о своём бизнесе и о том, каким вы видите сайт. Я изучу задачу и предложу, с чего лучше начать.",
+    hand: "Необязательно знать все детали заранее. Разберёмся вместе.",
+    copyEmail: "Скопировать e-mail",
+    copied: "Скопировано ✓",
+    copiedAnnounce: "Адрес почты скопирован",
+    copyright: "Сабина · Будва, Черногория",
+    toTop: "Наверх",
   },
 };

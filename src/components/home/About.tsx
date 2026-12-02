@@ -1,10 +1,13 @@
 import { Reveal } from "@/components/home/Reveal";
 import { WordsReveal } from "@/components/home/WordsReveal";
+import { homeRu } from "@/content/home";
+
+const t = homeRu.about;
 
 const photo = {
   src: "/sabina-catalog-site.webp",
-  alt: "Сабина, веб-разработчик",
-  caption: "",
+  alt: t.photoAlt,
+  caption: t.photoCaption,
 };
 
 export function About() {
@@ -13,10 +16,10 @@ export function About() {
       <div className="mx-auto max-w-[960px]">
         <Reveal className="text-center">
           <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-            Обо мне
+            {t.eyebrow}
           </p>
           <h2 className="mx-auto mt-3 max-w-[900px] font-display text-[40px] font-semibold uppercase leading-[0.92] md:text-[56px]">
-            Создаю сайты, в которых идея встречается с системой
+            {t.title}
           </h2>
         </Reveal>
 
@@ -54,38 +57,40 @@ export function About() {
 
           <div className="max-w-[560px]">
             <div className="space-y-4 font-serif text-[16px] leading-[1.65]">
-              <Reveal delay={200}>
-                <p>
-                  Меня зовут Сабина. Я веб-разработчик с инженерным мышлением и
-                  вниманием к визуальной составляющей.
-                </p>
-              </Reveal>
-              <Reveal delay={260}>
-                <p>
-                  Больше десяти лет я работала инженером на крупных
-                  производствах. Этот опыт научил меня видеть за отдельными
-                  задачами целую систему: анализировать, выстраивать логику,
-                  продумывать детали и находить решения.
-                </p>
-              </Reveal>
-              <Reveal delay={320}>
-                <p>
-                  Сегодня я применяю этот подход в веб-разработке. Создаю сайты
-                  для малого бизнеса: лендинги, сайты-визитки и каталоги.
-                </p>
-              </Reveal>
-              <Reveal delay={380}>
-                <p>
-                  Для меня хороший сайт — это не просто визуальная оболочка. Это
-                  продуманная структура, понятная навигация и функциональность,
-                  которая отвечает задачам бизнеса и потребностям его клиентов.
-                </p>
-              </Reveal>
+              {t.paragraphs.map((paragraph, i) => (
+                <Reveal key={paragraph} delay={200 + i * 60}>
+                  <p>{paragraph}</p>
+                </Reveal>
+              ))}
             </div>
+
+            {/* сертификаты: ссылки на проверку на сайте RS School */}
+            <Reveal delay={460}>
+              <div className="mt-8 border-t border-line pt-5">
+                <p className="font-display text-xs font-medium uppercase tracking-[0.08em] text-muted">
+                  {t.certificatesTitle}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-serif text-[15px]">
+                  {t.certificates.map((cert) => (
+                    <li key={cert.href}>
+                      <a
+                        href={cert.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border-b border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                      >
+                        {cert.title} ↗
+                      </a>
+                      <span className="ml-2 text-muted">{cert.date}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
 
             <div className="mt-8">
               <WordsReveal
-                text="Мой подход — соединять логику, эстетику и функциональность, чтобы ваша идея обрела правильную форму."
+                text={t.hand}
                 className="font-hand text-[30px] font-medium leading-[1.1] md:text-[34px]"
               />
             </div>
