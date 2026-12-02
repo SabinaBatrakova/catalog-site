@@ -1,4 +1,4 @@
-import { LANGS, useLang } from "@/lib/lang";
+import { LANGS, useLang } from "@/lib/lang-context";
 
 // Переключатель языка RU / EN / SR. Активный язык подчёркнут оранжевым.
 export function LangSwitch() {

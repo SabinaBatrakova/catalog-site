@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/lang";
+import type { Lang } from "@/lib/lang-context";
 import {
   rentalContent,
   type Note,
@@ -14,7 +14,10 @@ type RentalTexts = {
   band: RentalContent["band"];
   sections: RentalContent["sections"];
   // Ключ = id открытки/жилья/тура из content.ts
-  postcards: Record<string, { place: string; city: string; stampUnit?: string }>;
+  postcards: Record<
+    string,
+    { place: string; city: string; stampUnit?: string }
+  >;
   stays: Record<string, { title: string; meta: string; unit: string }>;
   tours: Record<string, { title: string; meta: string }>;
 };
@@ -98,7 +101,11 @@ const sr: RentalTexts = {
   postcards: {
     boka: { place: "Boka Kotorska", city: "Kotor" },
     "old-town": { place: "Stari grad", city: "Perast" },
-    boat: { place: "Vožnja brodom", city: "Skadarsko jezero", stampUnit: "brod" },
+    boat: {
+      place: "Vožnja brodom",
+      city: "Skadarsko jezero",
+      stampUnit: "brod",
+    },
     beach: { place: "Dan na moru", city: "Kamenovo", stampUnit: "noć" },
     mountains: {
       place: "Planinske staze",
