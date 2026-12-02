@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { contacts } from "@/lib/contacts";
+import { homeRu } from "@/content/home";
 
-const menuItems = [
-  { label: "Работы", href: "#works" },
-  { label: "Обо мне", href: "#about" },
-];
+const { menu, cta, openMenu, closeMenu: closeMenuLabel } = homeRu.header;
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,13 +38,13 @@ export function SiteHeader() {
           rel="noreferrer"
           className="text-accent"
         >
-          Написать →
+          {cta} →
         </a>
       </div>
 
       <button
         type="button"
-        aria-label="Открыть меню"
+        aria-label={openMenu}
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen(true)}
         className="p-2 md:hidden"
@@ -65,11 +63,11 @@ export function SiteHeader() {
               onClick={closeMenu}
               className="font-display text-xs font-medium uppercase tracking-[0.08em] text-accent"
             >
-              Написать →
+              {cta} →
             </a>
             <button
               type="button"
-              aria-label="Закрыть меню"
+              aria-label={closeMenuLabel}
               onClick={closeMenu}
               className="p-2 text-xl leading-none"
             >
@@ -78,19 +76,11 @@ export function SiteHeader() {
           </div>
 
           <nav className="mt-10 flex flex-col items-end font-display text-[44px] font-semibold uppercase leading-[0.98]">
-            {menuItems.map((item) => (
+            {menu.map((item) => (
               <a key={item.href} href={item.href} onClick={closeMenu}>
                 {item.label}
               </a>
             ))}
-            <a
-              href={contacts[0].href}
-              target="_blank"
-              rel="noreferrer"
-              onClick={closeMenu}
-            >
-              Написать
-            </a>
           </nav>
 
           <div className="mt-10 flex justify-end gap-4 font-display text-xs font-medium uppercase tracking-[0.08em]">

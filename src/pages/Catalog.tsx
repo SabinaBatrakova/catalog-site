@@ -14,8 +14,9 @@ export function Catalog() {
         <WorksShowcase />
         <WorksGrid />
         <ServiceShowcase />
-        <About />
+
         <Process />
+        <About />
       </main>
       <SiteFooter />
     </div>

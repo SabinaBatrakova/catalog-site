@@ -1,12 +1,15 @@
 import { LeadForm } from "./LeadForm";
 import { PhoneRow } from "./PhoneRow";
+import { homeRu } from "@/content/home";
+
+const hero = homeRu.hero;
 
 function HelloNote({ className = "" }: { className?: string }) {
   return (
     <p
       className={`items-end gap-1 font-hand text-[34px] font-medium leading-none text-accent ${className}`}
     >
-      Привет, я Сабина!
+      {hero.hello}
       <svg
         aria-hidden="true"
         viewBox="0 0 60 40"
@@ -44,31 +47,24 @@ export function WorksShowcase() {
           <HelloNote className="absolute -left-40 -top-12 hidden -rotate-[8deg] lg:flex" />
 
           <h1 className="m-0 font-pop-display text-pop-display font-bold uppercase leading-[0.95] tracking-[-0.01em] text-pop-ink">
-            Сайты по вашим меркам
+            {hero.title}
           </h1>
         </div>
 
         <div className="flex flex-col items-center gap-3">
           <p className="max-w-[580px] text-[20px] leading-snug md:text-[22px]">
-            Продуманный дизайн, понятная структура и нужные функции — всё под
-            задачи вашего бизнеса.
+            {hero.lead}
           </p>
           <p className="max-w-[520px] text-[15px] leading-[1.65] text-muted">
-            Создаю сайты, которые отражают индивидуальность вашего проекта,
-            помогают донести ценность продукта и делают взаимодействие
-            с клиентами удобным.
+            {hero.text}
           </p>
-          <p className="mt-1 text-[17px] italic">
-            От идеи до готового сайта — с вниманием к каждой детали.
-          </p>
+          <p className="mt-1 text-[17px] italic">{hero.motto}</p>
         </div>
 
         <div className="mt-2 flex w-full flex-col items-center gap-4">
-          <LeadForm button="Обсудить мой проект" source="works" />
+          <LeadForm button={hero.button} source="works" />
 
-          <p className="text-[13px] text-muted">
-            Шаблоны и реальные проекты · Сначала макет — потом код
-          </p>
+          <p className="text-[13px] text-muted">{hero.note}</p>
         </div>
       </div>
 
