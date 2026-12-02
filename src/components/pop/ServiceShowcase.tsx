@@ -4,6 +4,7 @@ import { services } from "@/lib/services";
 import { getWork } from "@/lib/works";
 import { LeadForm } from "./LeadForm";
 import { TabletFrame } from "./TabletFrame";
+import { homeRu } from "@/content/home";
 
 // ---------- Ассистент: слой поверх сайта (рисуется на экране 1180px) ----------
 
@@ -116,12 +117,13 @@ function DashboardScreen() {
     </div>
   );
 }
-
 // что показывать в планшете для каждой услуги
 const SCREEN: Record<string, { overlay?: ReactNode; children?: ReactNode }> = {
   assistant: { overlay: <AssistantOverlay /> },
   dashboard: { children: <DashboardScreen /> },
 };
+
+const t = homeRu.services;
 
 // сайт под слоями — кофейня из витрины
 const DEMO_WORK_ID = "coffee-1";
@@ -144,10 +146,10 @@ export function ServiceShowcase() {
         {/* заголовок блока */}
         <div className="text-center">
           <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-            Услуги
+            {t.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
-            Решения для вашего бизнеса
+            {t.title}
           </h2>
         </div>
 
@@ -155,7 +157,7 @@ export function ServiceShowcase() {
         <div className="mt-10 flex justify-center">
           <div
             role="group"
-            aria-label="Выберите услугу"
+            aria-label={t.groupLabel}
             className="flex max-w-full gap-1 overflow-x-auto rounded-full border-[1.5px] border-white/80 bg-white/55 p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl"
           >
             {services.map((service) => {
@@ -167,7 +169,9 @@ export function ServiceShowcase() {
                   aria-pressed={isActive}
                   onClick={() => setActiveId(service.id)}
                   className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 font-display text-[13px] font-medium uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-5 ${
-                    isActive ? "bg-ink text-paper" : "text-ink hover:bg-white/70"
+                    isActive
+                      ? "bg-ink text-paper"
+                      : "text-ink hover:bg-white/70"
                   }`}
                 >
                   <span className={isActive ? "text-paper/60" : "text-muted"}>
@@ -180,7 +184,7 @@ export function ServiceShowcase() {
                         isActive ? "border-paper/40" : "border-ink/25"
                       }`}
                     >
-                      скоро
+                      {t.soon}
                     </span>
                   )}
                 </button>
@@ -194,9 +198,10 @@ export function ServiceShowcase() {
           {/* описание выбранной услуги */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <p className="font-display text-xs font-medium uppercase tracking-[0.08em] text-accent">
-              {active.number} · {active.title} · от {active.priceFrom} €
-              {active.monthly ? ` + ${active.monthly} €/мес.` : ""}
-              {isSoon ? " · скоро" : ""}
+              {active.number} · {active.title}
+              {active.priceFrom !== undefined &&
+                ` · ${t.pricePrefix} ${active.priceFrom} €`}
+              {isSoon && ` · ${t.soon}`}
             </p>
 
             <h3 className="mt-3 font-serif text-[30px] leading-[1.15] tracking-tight md:text-[36px]">
@@ -238,7 +243,7 @@ export function ServiceShowcase() {
                 href={work.href}
                 className="mt-5 border-b border-ink pb-0.5 font-display text-xs font-medium uppercase tracking-[0.08em] transition-colors hover:border-accent hover:text-accent"
               >
-                Посмотреть демо: {work.title} ↗
+                {t.demo}: {work.title} ↗
               </a>
             )}
           </div>

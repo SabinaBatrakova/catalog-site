@@ -1,6 +1,9 @@
 import { works } from "@/lib/works";
 import type { Work } from "@/lib/works";
 import { PhoneFrame } from "./PhoneFrame";
+import { homeRu } from "@/content/home";
+
+const t = homeRu.works;
 
 // одинаковые колонки у шапки таблицы и у строк
 const COLS =
@@ -15,7 +18,7 @@ function Thumb({ work }: { work: Work }) {
     return (
       <div className="flex h-[110px] w-[56px] items-center justify-center rounded-[14px] border-4 border-[#d4d4d8] bg-paper">
         <span className="-rotate-12 rounded-[50%] border-[1.5px] border-accent px-1.5 py-0.5 font-display text-[7px] uppercase tracking-[0.04em] text-accent">
-          В работе
+          {t.inProgress}
         </span>
       </div>
     );
@@ -24,7 +27,9 @@ function Thumb({ work }: { work: Work }) {
 }
 
 function WorkRow({ work }: { work: Work }) {
-  const price = work.priceFrom ? `от ${work.priceFrom} €` : "Индивидуально";
+  const price = work.priceFrom
+    ? `${t.pricePrefix} ${work.priceFrom} €`
+    : t.individual;
 
   const content = (
     <>
@@ -39,7 +44,7 @@ function WorkRow({ work }: { work: Work }) {
         </h3>
         <p className="mt-0.5 font-serif text-[14px] leading-snug text-ink/70">
           {work.soon ? (
-            <span className="font-hand text-[20px]">скоро покажу</span>
+            <span className="font-hand text-[20px]">{t.soonNote}</span>
           ) : (
             work.short
           )}
@@ -98,17 +103,15 @@ export function WorksGrid() {
     >
       <div className="mx-auto max-w-[1100px]">
         {/* заголовок блока */}
-        {/* заголовок блока */}
         <div className="flex flex-col items-center gap-4 text-center">
           <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-            Шаблоны и проекты
+            {t.eyebrow}
           </p>
           <h2 className="font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
-            Работы и цены
+            {t.title}
           </h2>
-          <p className="max-w-[420px] font-serif text-[15px] leading-[1.55] text-muted">
-            Шаблон — готовая основа под вашу нишу: остаётся добавить ваши тексты
-            и фото.
+          <p className="max-w-[520px] font-serif text-[15px] leading-[1.55] text-muted">
+            {t.intro}
           </p>
         </div>
 
@@ -118,10 +121,10 @@ export function WorksGrid() {
           className={`${COLS} mt-10 hidden border-b-[1.5px] border-ink pb-2.5 font-display text-[11px] font-medium uppercase tracking-[0.08em] text-muted md:grid`}
         >
           <span />
-          <span>Проект</span>
-          <span>Срок</span>
-          <span>Языки</span>
-          <span>Стоимость</span>
+          <span>{t.columns.project}</span>
+          <span>{t.columns.time}</span>
+          <span>{t.columns.languages}</span>
+          <span>{t.columns.price}</span>
           <span />
         </div>
 
@@ -141,19 +144,19 @@ export function WorksGrid() {
               </div>
               <div className="self-center">
                 <p className="font-display text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
-                  Ваш проект
+                  {t.yourLabel}
                 </p>
                 <h3 className="mt-1 font-serif text-[22px] leading-tight">
-                  Ваш бизнес
+                  {t.yourTitle}
                 </h3>
                 <p className="mt-0.5 font-serif text-[14px] leading-snug text-ink/70">
-                  Оставьте контакт в форме выше — начнём с макета.
+                  {t.yourText}
                 </p>
               </div>
               <div className="col-start-2 flex flex-wrap items-center gap-x-4 font-serif text-[14px] md:contents md:text-[15px]">
                 <span className="self-center">—</span>
                 <span className="self-center">—</span>
-                <span className="self-center">Индивидуально</span>
+                <span className="self-center">{t.individual}</span>
               </div>
               <span
                 aria-hidden="true"
@@ -164,6 +167,10 @@ export function WorksGrid() {
             </a>
           </li>
         </ul>
+
+        <p className="mt-6 text-center font-serif text-[13px] italic text-muted">
+          {t.aiNote}
+        </p>
       </div>
     </section>
   );
