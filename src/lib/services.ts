@@ -6,14 +6,14 @@ export type Service = {
   id: string;
   number: string; // порядковый номер в блоке: "01"
   title: string; // полное название: «Витрина и интернет-магазин»
-  tab: string; // короткое название для переключателя
+  tab: string; // короткое название для карточки
   tagline: string; // большой заголовок услуги
   text: string[]; // абзацы описания
-  priceFrom?: number; // в евро; нет — цена после запуска демо
+  priceFrom?: number; // в евро; нет — «по задаче»
   monthly?: number; // ежемесячное обслуживание, если есть
   features: string[];
   note?: string; // примечание мелким шрифтом
-  button: string; // текст кнопки формы
+  button: string; // текст кнопки
   status: ServiceStatus;
   demoWorkId?: string; // какой шаблон показать в планшете (id из works.ts)
 };
@@ -47,7 +47,7 @@ export const services: Service[] = [
     id: "assistant",
     number: "02",
     title: "ИИ-ассистент для сайта",
-    tab: "Ассистент",
+    tab: "ИИ-ассистент",
     tagline: "Клиенты спрашивают. Сайт отвечает.",
     text: [
       "Ассистент отвечает на частые вопросы об услугах, ценах и свободных датах и передаёт заявки вам в Telegram или на почту.",
@@ -58,9 +58,9 @@ export const services: Service[] = [
       "Сбор заявок",
       "Уведомления в Telegram или на почту",
     ],
-    note: "Стоимость — после запуска демо.",
-    button: "Узнать о запуске",
-    status: "soon",
+    note: "Стоимость — по задаче.",
+    button: "Обсудить подключение",
+    status: "available",
   },
   {
     id: "dashboard",
@@ -72,9 +72,9 @@ export const services: Service[] = [
       "Продажи, заявки и загрузка — на одном экране. Собираю данные из Google Sheets и Excel в наглядные отчёты, чтобы вы видели общую картину без ручных таблиц.",
     ],
     features: ["Google Sheets и Excel", "Продажи и заявки", "Наглядные отчёты"],
-    note: "Стоимость — после запуска демо.",
-    button: "Узнать о запуске",
-    status: "soon",
+    note: "Стоимость — по задаче.",
+    button: "Обсудить подключение",
+    status: "available",
   },
 ];
 

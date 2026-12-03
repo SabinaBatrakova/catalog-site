@@ -34,10 +34,13 @@ export type HomeContent = {
   services: {
     eyebrow: string;
     title: string;
-    groupLabel: string;
-    soon: string;
     pricePrefix: string;
+    onRequest: string;
     demo: string;
+    extrasTitle: string;
+    extrasMore: string;
+    extrasCta: string;
+    example: string;
   };
   works: {
     eyebrow: string;
@@ -112,10 +115,13 @@ export const homeRu: HomeContent = {
   services: {
     eyebrow: "Услуги",
     title: "Не только сайт",
-    groupLabel: "Выберите услугу",
-    soon: "скоро",
     pricePrefix: "от",
-    demo: "Посмотреть демо",
+    onRequest: "по задаче",
+    demo: "Демо",
+    extrasTitle: "можно добавить к сайту",
+    extrasMore: "…и другие ИИ-решения под вашу задачу.",
+    extrasCta: "Обсудить подключение",
+    example: "Пример на демо-данных кофейни Vela",
   },
   works: {
     eyebrow: "Шаблоны и проекты",

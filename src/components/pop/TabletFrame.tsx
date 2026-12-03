@@ -7,6 +7,7 @@ type TabletFrameProps = {
   children?: ReactNode; // или своё содержимое экрана вместо сайта (рисуется на 1180px)
   overlay?: ReactNode; // слой поверх сайта: чат, уведомления (рисуется на 1180px)
   width?: number; // МАКСИМАЛЬНАЯ ширина планшета, px
+  viewport?: number; // ширина «сцены» экрана, px: 1180 для сайта, меньше — для крупных превью
   className?: string;
 };
 
@@ -15,13 +16,14 @@ const FRAME_W = 1687;
 const FRAME_H = 1155;
 const SCREEN = { left: 1.84, top: 2.94, width: 96.5, height: 94.81 };
 
-const VIEWPORT = 1180; // ширина iPad в горизонтальном положении
+const VIEWPORT = 1180; // ширина iPad в горизонтальном положении (по умолчанию)
 
 export function TabletFrame({
   work,
   children,
   overlay,
   width = 640,
+  viewport = VIEWPORT,
   className = "",
 }: TabletFrameProps) {
   const { ref, width: measured } = useElementWidth<HTMLDivElement>();
@@ -31,11 +33,11 @@ export function TabletFrame({
   const realH = (realW * FRAME_H) / FRAME_W;
   const screenW = (realW * SCREEN.width) / 100;
   const screenH = (realH * SCREEN.height) / 100;
-  const scale = screenW / VIEWPORT;
+  const scale = screenW / viewport;
 
   // «сцена» размером с экран iPad, уменьшенная под реальный планшет
   const stage = {
-    width: VIEWPORT,
+    width: viewport,
     height: screenH / scale,
     transform: `scale(${scale})`,
   };
