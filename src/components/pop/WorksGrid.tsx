@@ -129,9 +129,12 @@ export function WorksGrid() {
         </div>
 
         <ul className="mt-8 border-t-[1.5px] border-ink md:mt-0 md:border-t-0">
-          {works.map((work) => (
-            <WorkRow key={work.id} work={work} />
-          ))}
+          {/* проекты «в работе» (soon: true) не показываем, пока не готовы */}
+          {works
+            .filter((work) => !work.soon)
+            .map((work) => (
+              <WorkRow key={work.id} work={work} />
+            ))}
 
           {/* последняя строка — ваш проект */}
           <li>
