@@ -13,7 +13,7 @@ export function Hero() {
         {wordmark}
       </h1>
 
-      <div className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-8 md:mt-[3vw] md:block md:h-[38vw] md:overflow-visible md:p-0">
+      <div className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-8 md:mt-[3vw] md:block md:h-[38vw] md:overflow-visible md:p-0">
         {postcards.map((card, i) => (
           <Postcard key={card.id} card={card} number={i + 1} />
         ))}

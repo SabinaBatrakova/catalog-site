@@ -11,7 +11,7 @@ type Props = {
 
 export function Scoreboard({ court, role, rows, cta, startDelay }: Props) {
   return (
-    <div className="w-full max-w-[260px] rounded-xl bg-tn-green p-3.5 text-tn-cream shadow-lg">
+    <div className="w-full rounded-xl bg-tn-green p-4 text-tn-cream shadow-lg md:max-w-[260px] md:p-3.5">
       <div className="whitespace-nowrap flex justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#b9c7bd]">
         <span>{court}</span>
         <span>{role}</span>
@@ -22,7 +22,12 @@ export function Scoreboard({ court, role, rows, cta, startDelay }: Props) {
           <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#b9c7bd]">
             {row.label}
           </p>
-          <FlipText text={row.value} row={i} startDelay={startDelay} highlight={row.highlight} />
+          <FlipText
+            text={row.value}
+            row={i}
+            startDelay={startDelay}
+            highlight={row.highlight}
+          />
         </div>
       ))}
 

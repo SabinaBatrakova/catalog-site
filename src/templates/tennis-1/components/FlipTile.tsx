@@ -53,7 +53,7 @@ export function FlipTile({ char, delay, flips, highlight = false }: Props) {
 
   return (
     <span
-      className={`relative flex h-7 w-5 items-center justify-center rounded-[3px] font-shoulders text-lg font-extrabold ${colors} after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current after:opacity-20 after:content-['']`}
+      className={`relative flex h-9 w-7 items-center justify-center rounded-[3px] font-shoulders text-2xl font-extrabold md:h-7 md:w-5 md:text-lg ${colors} after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current after:opacity-20 after:content-['']`}
     >
       {shown}
     </span>

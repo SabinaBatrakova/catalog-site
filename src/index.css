@@ -465,3 +465,12 @@ html {
     rotate: 0deg;
   }
 }
+
+/* прячет полосу прокрутки, но листать по-прежнему можно */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
