@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Sticker } from "@/components/ui/Sticker";
+import type { StickerShape, StickerTone } from "@/components/ui/Sticker";
 import { pricingRu } from "@/content/pricing";
 import type { PriceCategory } from "@/content/pricing";
 import {
@@ -13,6 +15,30 @@ const t = pricingRu;
 // ширина «сцены» для превью на экране планшета
 const PREVIEW_VIEWPORT = 520;
 
+// оформление карточек — как в блоке «Как я работаю»
+type CardStyle = {
+  tilt: string;
+  tone: StickerTone;
+  shape: StickerShape;
+  stickerTilt: string;
+};
+
+const STYLES: CardStyle[] = [
+  {
+    tilt: "-rotate-2",
+    tone: "steel",
+    shape: "c",
+    stickerTilt: "-rotate-[8deg]",
+  },
+  {
+    tilt: "rotate-[1.5deg]",
+    tone: "line",
+    shape: "b",
+    stickerTilt: "rotate-[5deg]",
+  },
+  { tilt: "-rotate-1", tone: "accent", shape: "a", stickerTilt: "-rotate-6" },
+];
+
 // какой экран показать в планшете для каждой категории
 function Screen({ number }: { number: string }) {
   if (number === "03") return <MediaPreview />;
@@ -22,12 +48,13 @@ function Screen({ number }: { number: string }) {
 
 type CardProps = {
   category: PriceCategory;
+  look: CardStyle;
   active: boolean;
   onSelect: () => void;
 };
 
 // карточка направления: наведение или нажатие меняет экран планшета
-function CategoryCard({ category, active, onSelect }: CardProps) {
+function CategoryCard({ category, look, active, onSelect }: CardProps) {
   const { items } = category;
   const minPrice = Math.min(...items.map((item) => item.priceFrom));
   const single = items.length === 1 ? items[0] : undefined;
@@ -35,17 +62,30 @@ function CategoryCard({ category, active, onSelect }: CardProps) {
   return (
     <article
       onMouseEnter={onSelect}
-      className={`flex flex-col gap-2.5 rounded-[18px] border bg-paper p-5 transition-colors duration-300 ${
-        active ? "border-ink" : "border-line"
+      className={`relative flex flex-col gap-2.5 border-[1.5px] border-ink bg-paper p-5 pt-6 transition-all duration-300 ease-out ${
+        active ? "-translate-y-1.5 rotate-0" : look.tilt
       }`}
     >
+      {category.sticker && (
+        <div className="absolute -left-3 -top-4 z-10">
+          <Sticker
+            tone={look.tone}
+            shape={look.shape}
+            tilt={look.stickerTilt}
+            active={active}
+          >
+            {category.sticker}
+          </Sticker>
+        </div>
+      )}
+
       <button
         type="button"
         aria-pressed={active}
         onClick={onSelect}
         className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <span className="block font-display text-[22px] font-semibold uppercase leading-none">
+        <span className="block font-display text-[20px] font-semibold uppercase leading-none">
           <span className={active ? "text-accent" : "text-muted"}>
             {category.number}
           </span>{" "}
@@ -60,15 +100,15 @@ function CategoryCard({ category, active, onSelect }: CardProps) {
       </button>
 
       {single ? (
-        <p className="font-serif text-[14px] leading-snug text-muted">
+        <p className="font-serif text-[15px] leading-[1.5]">
           {single.audience}
         </p>
       ) : (
-        <ul className="grid gap-1 font-serif text-[14px] leading-snug text-muted">
+        <ul className="grid gap-1 font-serif text-[15px] leading-[1.5]">
           {items.map((item) => (
             <li key={item.name} className="flex justify-between gap-3">
               <span>{item.name}</span>
-              <span className="whitespace-nowrap text-ink">
+              <span className="whitespace-nowrap text-accent">
                 {t.pricePrefix} {item.priceFrom} {t.currency}
               </span>
             </li>
@@ -131,16 +171,32 @@ export function ServiceShowcase({
   const active =
     categories.find((category) => category.number === activeNumber) ?? first;
 
+  const card = (category: PriceCategory, i: number) => (
+    <CategoryCard
+      key={category.number}
+      category={category}
+      look={STYLES[i % STYLES.length]}
+      active={active.number === category.number}
+      onSelect={() => setActiveNumber(category.number)}
+    />
+  );
+
   return (
     <div id="services" className="scroll-mt-24 xl:-mx-[70px]">
+      {/* заголовок — как в других блоках */}
       <div className="text-center">
-        <h3 className="font-display text-[36px] font-semibold uppercase leading-none md:text-[48px]">
+        <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
+          {t.extras.eyebrow}
+        </p>
+        <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
           {t.extras.title}
-        </h3>
-        <p className="mt-2 font-hand text-[24px] text-steel">{t.extras.lead}</p>
+        </h2>
+        <p className="mx-auto mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
+          {t.extras.intro}
+        </p>
       </div>
 
-      <div className="mt-12 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
+      <div className="mt-16 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
         <div className="lg:order-2">
           <TabletFrame
             viewport={PREVIEW_VIEWPORT}
@@ -156,23 +212,10 @@ export function ServiceShowcase({
           )}
         </div>
 
-        <div className="lg:order-1">
-          <CategoryCard
-            category={first}
-            active={active.number === first.number}
-            onSelect={() => setActiveNumber(first.number)}
-          />
-        </div>
+        <div className="lg:order-1">{card(first, 0)}</div>
 
-        <div className="flex flex-col gap-4 lg:order-3">
-          {rest.map((category) => (
-            <CategoryCard
-              key={category.number}
-              category={category}
-              active={active.number === category.number}
-              onSelect={() => setActiveNumber(category.number)}
-            />
-          ))}
+        <div className="flex flex-col gap-10 lg:order-3">
+          {rest.map((category, i) => card(category, i + 1))}
         </div>
       </div>
     </div>

@@ -143,25 +143,21 @@ export function Pricing() {
       className="scroll-mt-16 bg-pop-bg px-6 py-24 text-ink md:py-30"
     >
       <div className="mx-auto max-w-[1100px]">
-        {/* заголовок */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
-              {t.eyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
-              {t.title}
-            </h2>
-            <p className="mt-4 max-w-[520px] font-serif text-[15px] leading-[1.55] text-muted">
-              {t.intro}
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-3 md:items-end">
-            <DownloadLink />
-            <p className="max-w-[260px] -rotate-2 font-hand text-[22px] leading-tight text-accent md:text-right">
-              {t.hand}
-            </p>
-          </div>
+        {/* заголовок — по центру, как в других блоках */}
+        <div className="flex flex-col items-center text-center">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.08em]">
+            {t.eyebrow}
+          </p>
+          <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
+            {t.title}
+          </h2>
+          <p className="mt-4 max-w-[560px] font-serif text-[15px] leading-[1.55] text-muted">
+            {t.intro}
+          </p>
+          <p className="mt-5 -rotate-2 font-hand text-[22px] leading-tight text-accent">
+            {t.hand}
+          </p>
+          <DownloadLink className="mt-5" />
         </div>
 
         {/* 01 — разработка сайтов */}
@@ -177,7 +173,7 @@ export function Pricing() {
         )}
 
         {/* 02–04 — планшет с карточками направлений */}
-        <div className="mt-24">
+        <div className="mt-32 md:mt-44">
           <ServiceShowcase categories={extras} />
         </div>
 

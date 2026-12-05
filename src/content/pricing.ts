@@ -11,6 +11,7 @@ export type PriceCategory = {
   number: string;
   title: string;
   lead: string;
+  sticker?: string; // слово в «наклейке» на карточке
   example?: string; // подпись под планшетом
   items: PriceItem[];
 };
@@ -28,8 +29,9 @@ export type PricingContent = {
   pdfHref: string;
   categories: PriceCategory[];
   extras: {
+    eyebrow: string;
     title: string;
-    lead: string;
+    intro: string;
   };
   excluded: {
     title: string;
@@ -46,7 +48,7 @@ export const pricingRu: PricingContent = {
   eyebrow: "Услуги и стоимость",
   title: "Стоимость",
   intro:
-    "Основное направление — разработка сайтов под ключ: от структуры до публикации. Ниже — что входит в каждый вариант и сколько он ориентировочно стоит.",
+    "Основное направление — разработка сайтов под ключ: от структуры до публикации.",
   hand: "цены — стартовые ориентиры, итог — после обсуждения задачи",
   pricePrefix: "от",
   currency: "€",
@@ -55,8 +57,9 @@ export const pricingRu: PricingContent = {
   download: "Скачать прайс PDF",
   pdfHref: "/price/sabina-price-ru.pdf",
   extras: {
+    eyebrow: "Дополнительно",
     title: "Не только сайт",
-    lead: "Дополнительные направления",
+    intro: "Направления, которые дополняют сайт или решают отдельную задачу.",
   },
   categories: [
     {
@@ -115,6 +118,7 @@ export const pricingRu: PricingContent = {
       number: "02",
       title: "Веб-приложения",
       lead: "Простые интерактивные задачи",
+      sticker: "Инструмент",
       example: "Пример: инструмент для кофейни на демо-данных",
       items: [
         {
@@ -138,6 +142,7 @@ export const pricingRu: PricingContent = {
       number: "03",
       title: "AI-контент",
       lead: "Дополнительное направление",
+      sticker: "Визуал",
       example: "Ролик и кадры для демо Vela — Kling AI",
       items: [
         {
@@ -171,6 +176,7 @@ export const pricingRu: PricingContent = {
       number: "04",
       title: "Техническая настройка",
       lead: "Для уже готового сайта",
+      sticker: "Запуск",
       example: "Пример: запуск сайта на своём домене",
       items: [
         {
