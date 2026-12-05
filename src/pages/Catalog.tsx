@@ -4,7 +4,6 @@ import { Process } from "@/components/home/Process";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { WorksShowcase } from "@/components/pop/WorksShowcase";
 import { Pricing } from "@/components/pop/Pricing";
-import { ServiceShowcase } from "@/components/pop/ServiceShowcase";
 
 export function Catalog() {
   return (
@@ -13,7 +12,6 @@ export function Catalog() {
       <main>
         <WorksShowcase />
         <Pricing />
-        <ServiceShowcase />
 
         <Process />
         <About />

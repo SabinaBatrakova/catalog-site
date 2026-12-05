@@ -1,5 +1,6 @@
 import { pricingRu } from "@/content/pricing";
 import type { PriceItem } from "@/content/pricing";
+import { ServiceShowcase } from "./ServiceShowcase";
 
 const t = pricingRu;
 
@@ -39,11 +40,11 @@ function Note({ text }: { text?: string }) {
 }
 
 // кружок «+», при открытии поворачивается в «×»
-function PlusIcon({ small = false }: { small?: boolean }) {
+function PlusIcon() {
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink font-display leading-none transition duration-300 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-paper group-hover:border-accent group-hover:text-accent group-open:group-hover:text-paper ${small ? "h-7 w-7 text-[16px]" : "h-10 w-10 text-[22px]"}`}
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink font-display text-[22px] leading-none transition duration-300 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-paper group-hover:border-accent group-hover:text-accent group-open:group-hover:text-paper"
     >
       +
     </span>
@@ -93,45 +94,6 @@ function MainRow({ item }: { item: PriceItem }) {
         </div>
       </details>
     </li>
-  );
-}
-
-// 02–04: дополнительные продукты — компактно, тоже по «+»
-function SmallItem({ item }: { item: PriceItem }) {
-  return (
-    <details className="group border-t border-line">
-      <summary className={`${SUMMARY} block pt-5 pb-1`}>
-        <div className="flex items-start justify-between gap-4">
-          <h4 className="font-display text-[18px] font-medium uppercase leading-tight transition-colors group-hover:text-accent">
-            {item.name}
-          </h4>
-          <PlusIcon small />
-        </div>
-        <p className="mt-2 font-display text-[22px] font-semibold text-accent">
-          <span className="mr-1 font-serif text-[12px] font-normal text-muted">
-            {t.pricePrefix}
-          </span>
-          {item.priceFrom} {t.currency}
-        </p>
-        <p className="mt-1 font-serif text-[14px] leading-snug text-muted">
-          {item.audience}
-        </p>
-      </summary>
-
-      <div className="pt-3 pb-2">
-        <ul className="grid gap-1.5 font-serif text-[14px] leading-snug text-ink/80">
-          {item.includes.map((line) => (
-            <li key={line} className="flex gap-2">
-              <span aria-hidden="true" className="text-accent">
-                —
-              </span>
-              {line}
-            </li>
-          ))}
-        </ul>
-        <Note text={item.note} />
-      </div>
-    </details>
   );
 }
 
@@ -214,18 +176,9 @@ export function Pricing() {
           </div>
         )}
 
-        {/* 02–04 — дополнительные направления */}
-        <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-          {extras.map((category) => (
-            <div key={category.number}>
-              <CategoryTitle {...category} />
-              <div className="mt-6 grid gap-6">
-                {category.items.map((item) => (
-                  <SmallItem key={item.name} item={item} />
-                ))}
-              </div>
-            </div>
-          ))}
+        {/* 02–04 — планшет с карточками направлений */}
+        <div className="mt-24">
+          <ServiceShowcase categories={extras} />
         </div>
 
         {/* не входит в стоимость */}

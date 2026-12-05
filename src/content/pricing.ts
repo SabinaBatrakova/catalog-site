@@ -11,6 +11,7 @@ export type PriceCategory = {
   number: string;
   title: string;
   lead: string;
+  example?: string; // подпись под планшетом
   items: PriceItem[];
 };
 
@@ -26,6 +27,10 @@ export type PricingContent = {
   download: string;
   pdfHref: string;
   categories: PriceCategory[];
+  extras: {
+    title: string;
+    lead: string;
+  };
   excluded: {
     title: string;
     items: string[];
@@ -49,6 +54,10 @@ export const pricingRu: PricingContent = {
   timeLabel: "Срок",
   download: "Скачать прайс PDF",
   pdfHref: "/price/sabina-price-ru.pdf",
+  extras: {
+    title: "Не только сайт",
+    lead: "Дополнительные направления",
+  },
   categories: [
     {
       number: "01",
@@ -106,6 +115,7 @@ export const pricingRu: PricingContent = {
       number: "02",
       title: "Веб-приложения",
       lead: "Простые интерактивные задачи",
+      example: "Пример: инструмент для кофейни на демо-данных",
       items: [
         {
           name: "Небольшое веб-приложение",
@@ -128,6 +138,7 @@ export const pricingRu: PricingContent = {
       number: "03",
       title: "AI-контент",
       lead: "Дополнительное направление",
+      example: "Ролик и кадры для демо Vela — Kling AI",
       items: [
         {
           name: "Генерация изображений",
@@ -160,6 +171,7 @@ export const pricingRu: PricingContent = {
       number: "04",
       title: "Техническая настройка",
       lead: "Для уже готового сайта",
+      example: "Пример: запуск сайта на своём домене",
       items: [
         {
           name: "Домен, хостинг и публикация",
