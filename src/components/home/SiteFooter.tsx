@@ -46,19 +46,20 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[960px] flex-col items-center py-24 text-center md:py-32">
         <Reveal className="flex flex-col items-center">
           <p className={label}>{t.eyebrow}</p>
-          <h2 className="mt-3 font-serif text-[36px] leading-[1.1] tracking-tight md:text-[52px]">
+          <h2 className="mt-3 max-w-[900px] font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
             {t.title}
           </h2>
-          <p className="mt-3 max-w-[480px] font-serif text-[16px] leading-[1.6] text-muted">
+          <p className="mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
             {t.text}
           </p>
-          <p className="mt-4 font-hand text-[26px] font-medium leading-none text-accent">
+          <p className="mt-5 -rotate-2 font-hand text-[24px] font-medium leading-tight text-accent">
             {t.hand}
           </p>
 
           <div className="mt-8">
             <Sticker
               onClick={copyEmail}
+              tone="accent"
               shape="a"
               tilt="-rotate-[6deg]"
               icon={<CopyIcon />}
