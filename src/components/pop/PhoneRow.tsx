@@ -14,7 +14,10 @@ const ROW = [
 
 export function PhoneRow() {
   return (
-    <ul className="no-scrollbar flex snap-x snap-mandatory items-center gap-5 overflow-x-auto px-6 pt-10 pb-14 lg:justify-center lg:overflow-visible lg:px-0 lg:pt-16">
+    <ul
+      id="works"
+      className="no-scrollbar scroll-mt-24 flex snap-x snap-mandatory items-center gap-5 overflow-x-auto px-6 pt-10 pb-14 lg:justify-center lg:overflow-visible lg:px-0 lg:pt-16"
+    >
       {ROW.map(({ id, width }) => {
         const work = getWork(id);
         if (!work || work.soon) return null;

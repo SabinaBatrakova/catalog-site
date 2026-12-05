@@ -3,7 +3,7 @@ import { About } from "@/components/home/About";
 import { Process } from "@/components/home/Process";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { WorksShowcase } from "@/components/pop/WorksShowcase";
-import { WorksGrid } from "@/components/pop/WorksGrid";
+import { Pricing } from "@/components/pop/Pricing";
 import { ServiceShowcase } from "@/components/pop/ServiceShowcase";
 
 export function Catalog() {
@@ -12,7 +12,7 @@ export function Catalog() {
       <SiteHeader />
       <main>
         <WorksShowcase />
-        <WorksGrid />
+        <Pricing />
         <ServiceShowcase />
 
         <Process />

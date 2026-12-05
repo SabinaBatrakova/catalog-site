@@ -96,7 +96,7 @@ export const homeRu: HomeContent = {
   header: {
     menu: [
       { label: "Работы", href: "#works" },
-      { label: "Услуги", href: "#services" },
+      { label: "Стоимость", href: "#pricing" },
       { label: "Обо мне", href: "#about" },
       { label: "Контакты", href: "#footer" },
     ],
