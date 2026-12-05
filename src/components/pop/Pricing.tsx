@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Sticker } from "@/components/ui/Sticker";
 import { pricingRu } from "@/content/pricing";
 import type { PriceItem } from "@/content/pricing";
 import { ServiceShowcase } from "./ServiceShowcase";
@@ -134,6 +136,26 @@ function DownloadLink({ className = "" }: { className?: string }) {
   );
 }
 
+// кнопка-наклейка, как «Обсудить проект» на первом экране
+function CtaButton() {
+  const [active, setActive] = useState(false);
+
+  return (
+    <a
+      href="#showcase"
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
+      className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    >
+      <Sticker tone="accent" shape="a" tilt="-rotate-3" active={active}>
+        {t.cta.button}
+      </Sticker>
+    </a>
+  );
+}
+
 export function Pricing() {
   const [main, ...extras] = t.categories;
 
@@ -203,12 +225,7 @@ export function Pricing() {
             {t.cta.title}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            <a
-              href="#showcase"
-              className="rounded-full bg-accent px-7 py-3.5 font-display text-[14px] uppercase tracking-[0.08em] text-paper transition-colors hover:bg-ink"
-            >
-              {t.cta.button} →
-            </a>
+            <CtaButton />
             <DownloadLink />
           </div>
         </div>
