@@ -30,6 +30,7 @@ export type HomeContent = {
     notes: string[];
     button: string;
     note: string;
+    phones: { real: string; demo: string; openSite: string; openDemo: string };
   };
   services: {
     eyebrow: string;
@@ -115,6 +116,12 @@ export const homeRu: HomeContent = {
     ],
     button: "Обсудить проект",
     note: "Без спама — только ответ на вашу заявку",
+    phones: {
+      real: "Реальный проект",
+      demo: "Демо",
+      openSite: "Открыть сайт",
+      openDemo: "Смотреть демо",
+    },
   },
   services: {
     eyebrow: "Услуги",
