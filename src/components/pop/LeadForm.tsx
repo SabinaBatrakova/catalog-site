@@ -63,7 +63,7 @@ export function LeadForm({ button, source }: LeadFormProps) {
           name="contact"
           required
           placeholder="Ваш Telegram или email"
-          className="min-w-[220px] flex-1 border-b-[1.5px] border-ink bg-transparent pb-2 font-serif text-[16px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
+          className="min-w-[220px] flex-1 border-b-[1.5px] border-ink bg-transparent pb-2 font-lead text-[18px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
         />
 
         <button

@@ -49,7 +49,7 @@ export function SiteFooter() {
           <h2 className="mt-3 max-w-[900px] font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
             {t.title}
           </h2>
-          <p className="mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
+          <p className="mt-4 max-w-[480px] font-lead text-[18px] leading-[1.45] text-muted">
             {t.text}
           </p>
           <p className="mt-5 -rotate-2 font-hand text-[24px] font-medium leading-tight text-accent">

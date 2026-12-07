@@ -49,7 +49,7 @@ export function PhoneRow() {
                 <p className="mt-2 font-display text-[17px] uppercase leading-tight text-ink">
                   {work.title}
                 </p>
-                <p className="mt-1 font-serif text-[12px] leading-snug text-muted">
+                <p className="mt-1 font-lead text-[13px] leading-snug text-muted">
                   {work.short}
                 </p>
                 <p className="mt-2 font-display text-[12px] uppercase tracking-[0.06em] text-accent">

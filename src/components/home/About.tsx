@@ -56,7 +56,7 @@ export function About() {
           </div>
 
           <div className="max-w-[560px]">
-            <div className="space-y-4 font-serif text-[16px] leading-[1.65]">
+            <div className="space-y-4 font-hand text-[23px] leading-[1.35]">
               {t.paragraphs.map((paragraph, i) => (
                 <Reveal key={paragraph} delay={200 + i * 60}>
                   <p>{paragraph}</p>
@@ -70,7 +70,7 @@ export function About() {
                 <p className="font-display text-xs font-medium uppercase tracking-[0.08em] text-muted">
                   {t.certificatesTitle}
                 </p>
-                <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-serif text-[15px]">
+                <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-lead text-[17px]">
                   {t.certificates.map((cert) => (
                     <li key={cert.href}>
                       <a
@@ -91,7 +91,7 @@ export function About() {
             <div className="mt-8">
               <WordsReveal
                 text={t.hand}
-                className="font-hand text-[30px] font-medium leading-[1.1] md:text-[34px]"
+                className="font-hand text-[30px] font-medium leading-[1.1] text-steel md:text-[34px]"
               />
             </div>
           </div>

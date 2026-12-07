@@ -92,7 +92,7 @@ function CategoryCard({ category, look, active, onSelect }: CardProps) {
           {category.title}
         </span>
         <span className="mt-2 block font-display text-[22px] font-semibold text-accent">
-          <span className="mr-1 font-serif text-[12px] font-normal text-muted">
+          <span className="mr-1 font-lead text-[13px] text-muted">
             {t.pricePrefix}
           </span>
           {minPrice} {t.currency}
@@ -100,11 +100,11 @@ function CategoryCard({ category, look, active, onSelect }: CardProps) {
       </button>
 
       {single ? (
-        <p className="font-serif text-[15px] leading-[1.5]">
+        <p className="font-lead text-[17px] leading-[1.45]">
           {single.audience}
         </p>
       ) : (
-        <ul className="grid gap-1 font-serif text-[15px] leading-[1.5]">
+        <ul className="grid gap-1 font-lead text-[17px] leading-[1.45]">
           {items.map((item) => (
             <li key={item.name} className="flex justify-between gap-3">
               <span>{item.name}</span>
@@ -146,7 +146,7 @@ function CategoryCard({ category, look, active, onSelect }: CardProps) {
                 ))}
               </ul>
               {item.note && (
-                <p className="mt-2 font-serif text-[12px] italic leading-snug text-muted">
+                <p className="mt-2 font-serif text-[12px] leading-snug text-muted">
                   {item.note}
                 </p>
               )}
@@ -191,7 +191,7 @@ export function ServiceShowcase({
         <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
           {t.extras.title}
         </h2>
-        <p className="mx-auto mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
+        <p className="mx-auto mt-4 max-w-[480px] font-lead text-[18px] leading-[1.45] text-muted">
           {t.extras.intro}
         </p>
       </div>

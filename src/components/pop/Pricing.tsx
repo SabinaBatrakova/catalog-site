@@ -9,7 +9,7 @@ const t = pricingRu;
 function Price({ value }: { value: number }) {
   return (
     <p className="font-display text-[30px] font-semibold leading-none text-accent md:text-[36px]">
-      <span className="mr-1.5 align-middle font-serif text-[14px] font-normal text-muted">
+      <span className="mr-1.5 align-middle font-lead text-[15px] text-muted">
         {t.pricePrefix}
       </span>
       {value} {t.currency}
@@ -35,7 +35,7 @@ function Includes({ items }: { items: string[] }) {
 function Note({ text }: { text?: string }) {
   if (!text) return null;
   return (
-    <p className="mt-3 font-serif text-[13px] italic leading-snug text-muted">
+    <p className="mt-3 font-serif text-[13px] leading-snug text-muted">
       {text}
     </p>
   );
@@ -68,7 +68,7 @@ function MainRow({ item }: { item: PriceItem }) {
             <h4 className="font-display text-[22px] font-medium uppercase leading-tight transition-colors group-hover:text-accent md:text-[24px]">
               {item.name}
             </h4>
-            <p className="mt-1.5 max-w-[460px] font-serif text-[14px] leading-snug text-muted">
+            <p className="mt-1.5 max-w-[460px] font-lead text-[16px] leading-snug text-muted">
               {item.audience}
             </p>
           </div>
@@ -76,7 +76,7 @@ function MainRow({ item }: { item: PriceItem }) {
           <div className="col-start-1 row-start-2 flex items-baseline gap-4 lg:col-start-auto lg:row-start-auto lg:block lg:text-right">
             <Price value={item.priceFrom} />
             {item.time && (
-              <p className="font-serif text-[13px] text-muted lg:mt-2">
+              <p className="font-lead text-[14px] text-muted lg:mt-2">
                 {t.timeLabel}: {item.time}
               </p>
             )}
@@ -173,7 +173,7 @@ export function Pricing() {
           <h2 className="mt-3 font-display text-[44px] font-semibold uppercase leading-[0.92] md:text-[64px]">
             {t.title}
           </h2>
-          <p className="mt-4 max-w-[560px] font-serif text-[15px] leading-[1.55] text-muted">
+          <p className="mt-4 max-w-[560px] font-lead text-[18px] leading-[1.45] text-muted">
             {t.intro}
           </p>
           <p className="mt-5 -rotate-2 font-hand text-[22px] leading-tight text-accent">
@@ -214,14 +214,14 @@ export function Pricing() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 font-serif text-[13px] italic text-muted">
+          <p className="mt-5 font-serif text-[13px] text-muted">
             {t.excluded.note}
           </p>
         </div>
 
         {/* призыв */}
         <div className="mt-14 flex flex-col items-center gap-6 text-center">
-          <p className="max-w-[560px] font-serif text-[18px] leading-snug">
+          <p className="max-w-[560px] -rotate-1 font-hand text-[26px] font-medium leading-tight text-steel">
             {t.cta.title}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">

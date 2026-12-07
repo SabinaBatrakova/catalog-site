@@ -18,7 +18,8 @@
   --color-trip-sand: #e2b98c;
 
   --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Roboto Serif", ui-serif, Georgia, serif;
+   /* основной текст — Geist (имя font-serif оставлено, чтобы не менять классы) */
+  --font-serif: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
 
   --font-trip-title: "Unbounded", ui-sans-serif, system-ui, sans-serif;
@@ -473,4 +474,10 @@ html {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* короткие строки: подзаголовки, форма, цены, подписи — тоже Geist */
+@utility font-lead {
+  font-family: var(--font-serif);
+  font-weight: 400;
 }

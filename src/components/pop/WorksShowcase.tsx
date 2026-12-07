@@ -91,10 +91,10 @@ export function WorksShowcase() {
         </div>
 
         <div className="flex flex-col items-center gap-3">
-          <p className="max-w-[580px] text-[20px] leading-snug md:text-[22px]">
+          <p className="max-w-[580px] font-lead text-[20px] leading-snug md:text-[22px]">
             {hero.lead}
           </p>
-          <p className="max-w-[520px] text-[15px] leading-[1.65] text-muted">
+          <p className="max-w-[540px] font-lead text-[16px] leading-[1.55] text-muted">
             {hero.text}
           </p>
 
@@ -119,7 +119,7 @@ export function WorksShowcase() {
         <div className="mt-2 flex w-full flex-col items-center gap-4">
           <LeadForm button={hero.button} source="works" />
 
-          <p className="text-[13px] text-muted">{hero.note}</p>
+          <p className="font-lead text-[13px] text-muted">{hero.note}</p>
         </div>
       </div>
 

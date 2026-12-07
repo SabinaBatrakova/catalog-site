@@ -101,7 +101,7 @@ export function Process() {
           <h2 className="mt-3 font-display text-[46px] font-semibold uppercase leading-[0.92] md:text-[64px]">
             {t.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-[480px] font-serif text-[15px] leading-[1.55] text-muted">
+          <p className="mx-auto mt-4 max-w-[480px] font-lead text-[18px] leading-[1.45] text-muted">
             {t.intro}
           </p>
         </Reveal>
@@ -130,7 +130,7 @@ export function Process() {
           ))}
         </ol>
 
-        <p className="mt-14 text-center font-serif text-[15px] italic text-muted">
+        <p className="mt-14 -rotate-1 text-center font-hand text-[24px] font-medium text-steel">
           {t.after}
         </p>
       </div>
