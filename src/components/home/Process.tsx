@@ -130,7 +130,7 @@ export function Process() {
           ))}
         </ol>
 
-        <p className="mt-14 -rotate-1 text-center font-hand text-[24px] font-medium text-steel">
+        <p className="mt-14 -rotate-1 whitespace-pre-line text-center font-hand text-[24px] font-medium text-steel">
           {t.after}
         </p>
       </div>

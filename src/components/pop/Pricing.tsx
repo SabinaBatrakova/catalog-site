@@ -275,10 +275,11 @@ export function Pricing() {
                 </p>
                 <ul className="grid gap-y-1.5 font-serif text-[14px] leading-snug text-ink/80">
                   {group.items.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span aria-hidden="true" className="text-accent">
-                        —
-                      </span>
+                    <li key={item} className="flex gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                      />
                       {item}
                     </li>
                   ))}

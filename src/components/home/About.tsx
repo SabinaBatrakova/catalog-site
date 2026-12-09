@@ -10,6 +10,10 @@ const photo = {
   caption: t.photoCaption,
 };
 
+// маленький заголовок: «Основной стек», «Сертификаты», «Мой подход»
+const LABEL =
+  "font-display text-xs font-medium uppercase tracking-[0.08em] text-muted";
+
 export function About() {
   return (
     <section id="about" className="scroll-mt-16 px-7 py-24 md:py-32">
@@ -64,34 +68,51 @@ export function About() {
               ))}
             </div>
 
-            {/* сертификаты: ссылки на проверку на сайте RS School */}
+            {/* стек и сертификаты — под одной линией */}
             <Reveal delay={460}>
-              <div className="mt-8 border-t border-line pt-5">
-                <p className="font-display text-xs font-medium uppercase tracking-[0.08em] text-muted">
-                  {t.certificatesTitle}
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-lead text-[17px]">
-                  {t.certificates.map((cert) => (
-                    <li key={cert.href}>
-                      <a
-                        href={cert.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="border-b border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent"
+              <div className="mt-8 space-y-6 border-t border-line pt-5">
+                <div>
+                  <p className={LABEL}>{t.stackTitle}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {t.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border-[1.5px] border-ink px-3.5 py-1 font-display text-[13px] uppercase tracking-[0.06em]"
                       >
-                        {cert.title} ↗
-                      </a>
-                      <span className="ml-2 text-muted">{cert.date}</span>
-                    </li>
-                  ))}
-                </ul>
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* сертификаты: ссылки на проверку на сайте RS School */}
+                <div>
+                  <p className={LABEL}>{t.certificatesTitle}</p>
+                  <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-lead text-[17px]">
+                    {t.certificates.map((cert) => (
+                      <li key={cert.href}>
+                        <a
+                          href={cert.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="border-b border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                        >
+                          {cert.title} ↗
+                        </a>
+                        <span className="ml-2 text-muted">{cert.date}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Reveal>
 
-            <div className="mt-8">
+            {/* мой подход */}
+            <div className="mt-10">
+              <p className={LABEL}>{t.approachTitle}</p>
               <WordsReveal
                 text={t.hand}
-                className="font-hand text-[30px] font-medium leading-[1.1] text-steel md:text-[34px]"
+                className="mt-3 font-hand text-[30px] font-medium leading-[1.1] text-steel md:text-[34px]"
               />
             </div>
           </div>
