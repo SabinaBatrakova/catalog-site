@@ -50,21 +50,27 @@ export function LeadForm({ button, source }: LeadFormProps) {
         method="POST"
         data-netlify="true"
         onSubmit={handleSubmit}
-        className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4"
+        className="flex w-full flex-wrap items-end justify-center gap-x-6 gap-y-4"
       >
         <input type="hidden" name="form-name" value="lead" />
         <input type="hidden" name="source" value={source} />
 
-        <label htmlFor={`contact-${source}`} className="sr-only">
-          Telegram или email
-        </label>
-        <input
-          id={`contact-${source}`}
-          name="contact"
-          required
-          placeholder="Ваш Telegram или email"
-          className="min-w-[220px] flex-1 border-b-[1.5px] border-ink bg-transparent pb-2 font-lead text-[18px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
-        />
+        {/* подпись над полем + само поле */}
+        <div className="flex min-w-[220px] flex-1 flex-col gap-1 text-left">
+          <label
+            htmlFor={`contact-${source}`}
+            className="font-lead text-[14px] text-muted"
+          >
+            Куда вам удобно ответить?
+          </label>
+          <input
+            id={`contact-${source}`}
+            name="contact"
+            required
+            placeholder="Telegram или email"
+            className="w-full border-b-[1.5px] border-ink bg-transparent pb-2 font-lead text-[18px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
+          />
+        </div>
 
         <button
           type="submit"
