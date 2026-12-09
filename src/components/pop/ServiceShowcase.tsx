@@ -56,7 +56,11 @@ type CardProps = {
 // карточка направления: наведение или нажатие меняет экран планшета
 function CategoryCard({ category, look, active, onSelect }: CardProps) {
   const { items } = category;
-  const minPrice = Math.min(...items.map((item) => item.priceFrom));
+  // минимальная цена — только среди позиций, где цена указана
+  const prices = items.flatMap((item) =>
+    item.priceFrom === undefined ? [] : [item.priceFrom],
+  );
+  const minPrice = prices.length > 0 ? Math.min(...prices) : undefined;
   const single = items.length === 1 ? items[0] : undefined;
 
   return (
@@ -92,10 +96,16 @@ function CategoryCard({ category, look, active, onSelect }: CardProps) {
           {category.title}
         </span>
         <span className="mt-2 block font-display text-[22px] font-semibold text-accent">
-          <span className="mr-1 font-lead text-[13px] text-muted">
-            {t.pricePrefix}
-          </span>
-          {minPrice} {t.currency}
+          {minPrice === undefined ? (
+            t.individualLabel
+          ) : (
+            <>
+              <span className="mr-1 font-lead text-[13px] text-muted">
+                {t.pricePrefix}
+              </span>
+              {minPrice} {t.currency}
+            </>
+          )}
         </span>
       </button>
 
@@ -109,7 +119,9 @@ function CategoryCard({ category, look, active, onSelect }: CardProps) {
             <li key={item.name} className="flex justify-between gap-3">
               <span>{item.name}</span>
               <span className="whitespace-nowrap text-accent">
-                {t.pricePrefix} {item.priceFrom} {t.currency}
+                {item.priceFrom === undefined
+                  ? t.individualLabel
+                  : `${t.pricePrefix} ${item.priceFrom} ${t.currency}`}
               </span>
             </li>
           ))}

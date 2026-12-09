@@ -6,7 +6,16 @@ import { ServiceShowcase } from "./ServiceShowcase";
 
 const t = pricingRu;
 
-function Price({ value }: { value: number }) {
+// нет цены → «Индивидуальный расчёт»
+function Price({ value }: { value?: number }) {
+  if (value === undefined) {
+    return (
+      <p className="font-display text-[18px] font-semibold uppercase leading-tight text-accent md:text-[20px]">
+        {t.individualLabel}
+      </p>
+    );
+  }
+
   return (
     <p className="font-display text-[30px] font-semibold leading-none text-accent md:text-[36px]">
       <span className="mr-1.5 align-middle font-lead text-[15px] text-muted">
@@ -17,18 +26,72 @@ function Price({ value }: { value: number }) {
   );
 }
 
+// галочка «от руки» — тонкая, в цвет акцента
+function CheckIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="mt-[3px] h-3.5 w-3.5 shrink-0 text-accent"
+    >
+      <path
+        d="M2.5 8.5 L6.5 12 L13.5 3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Includes({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-x-6 gap-y-1.5 font-serif text-[14px] leading-snug text-ink/80 xl:grid-cols-2">
       {items.map((item) => (
         <li key={item} className="flex gap-2">
-          <span aria-hidden="true" className="text-accent">
-            —
-          </span>
+          <CheckIcon />
           {item}
         </li>
       ))}
     </ul>
+  );
+}
+
+// маленький заголовок внутри раскрытой карточки
+const LABEL =
+  "mb-3 font-display text-[11px] uppercase tracking-[0.08em] text-muted";
+
+function Addons({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <div className="mt-6">
+      <p className={LABEL}>{t.addonsLabel}</p>
+      <p className="font-serif text-[14px] leading-snug text-ink/80">{text}</p>
+    </div>
+  );
+}
+
+function Limits({ limits }: { limits?: PriceItem["limits"] }) {
+  if (!limits) return null;
+  return (
+    <div className="mt-6">
+      <p className={LABEL}>{limits.title}</p>
+      <ul className="grid gap-y-1.5 font-serif text-[14px] leading-snug text-ink/80">
+        {limits.items.map((item) => (
+          <li key={item} className="flex gap-2">
+            <span aria-hidden="true" className="text-muted">
+              ×
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 font-serif text-[13px] leading-snug text-muted">
+        {limits.note}
+      </p>
+    </div>
   );
 }
 
@@ -88,10 +151,10 @@ function MainRow({ item }: { item: PriceItem }) {
         </summary>
 
         <div className="pb-8 lg:max-w-[720px]">
-          <p className="mb-3 font-display text-[11px] uppercase tracking-[0.08em] text-muted">
-            {t.includesLabel}
-          </p>
+          <p className={LABEL}>{item.includesLabel ?? t.includesLabel}</p>
           <Includes items={item.includes} />
+          <Addons text={item.addons} />
+          <Limits limits={item.limits} />
           <Note text={item.note} />
         </div>
       </details>
@@ -199,24 +262,35 @@ export function Pricing() {
           <ServiceShowcase categories={extras} />
         </div>
 
-        {/* не входит в стоимость */}
+        {/* общие условия — для всех сайтов, не дублируются в карточках */}
         <div className="mt-16 rounded-2xl bg-[#f6f5f3] px-6 py-8 md:px-10">
           <h3 className="font-display text-[18px] font-medium uppercase tracking-[0.04em]">
-            {t.excluded.title}
+            {t.terms.title}
           </h3>
-          <ul className="mt-4 grid gap-x-8 gap-y-2 font-serif text-[14px] text-ink/80 sm:grid-cols-2 lg:grid-cols-3">
-            {t.excluded.items.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span aria-hidden="true" className="text-muted">
-                  ×
-                </span>
-                {item}
-              </li>
+          <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {t.terms.groups.map((group) => (
+              <div key={group.title}>
+                <p className="mb-2 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-accent">
+                  {group.title}
+                </p>
+                <ul className="grid gap-y-1.5 font-serif text-[14px] leading-snug text-ink/80">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span aria-hidden="true" className="text-accent">
+                        —
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-          <p className="mt-5 font-serif text-[13px] text-muted">
-            {t.excluded.note}
-          </p>
+          </div>
+          {t.terms.note && (
+            <p className="mt-7 font-serif text-[13px] text-muted">
+              {t.terms.note}
+            </p>
+          )}
         </div>
 
         {/* призыв */}
