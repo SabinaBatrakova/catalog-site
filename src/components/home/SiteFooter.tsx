@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import { contacts, email } from "@/lib/contacts";
@@ -27,7 +28,7 @@ function CopyIcon() {
 }
 
 export function SiteFooter() {
-  const t = useHome().footer;
+  const { footer: t, legal } = useHome();
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -89,17 +90,33 @@ export function SiteFooter() {
         </Reveal>
       </div>
 
-      <div className="mx-auto flex max-w-[960px] items-center justify-between border-t border-line py-8">
-        <span className={label}>
-          © {year} {t.copyright}
-        </span>
-        <a
-          href="#top"
-          aria-label={t.toTop}
-          className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors hover:border-accent hover:text-accent"
-        >
-          ↑
-        </a>
+      {/* низ подвала: слева фирма и реквизиты, справа политика и «наверх» */}
+      <div className="mx-auto flex max-w-[960px] flex-col gap-6 border-t border-line py-8 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className={label}>
+            © {year} {t.copyright}
+          </p>
+          <div className="mt-2 space-y-0.5 font-lead text-[12px] leading-[1.5] text-muted">
+            <p>{legal.company}</p>
+            <p>{legal.offer}</p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-6">
+          <Link
+            to="/privacy"
+            className={`${label} border-b-[1.5px] border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent`}
+          >
+            {legal.privacy}
+          </Link>
+          <a
+            href="#top"
+            aria-label={t.toTop}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

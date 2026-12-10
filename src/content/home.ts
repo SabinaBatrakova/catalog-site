@@ -116,6 +116,11 @@ export type HomeContent = {
     copyright: string;
     toTop: string;
   };
+  legal: {
+    privacy: string; // ссылка «Политика конфиденциальности»
+    company: string; // PIB и адрес фирмы (название — в footer.copyright)
+    offer: string; // цены — не оферта
+  };
 };
 
 export const homeRu: HomeContent = {
@@ -260,8 +265,15 @@ export const homeRu: HomeContent = {
     copyEmail: "Скопировать e-mail",
     copied: "Скопировано ✓",
     copiedAnnounce: "Адрес почты скопирован",
-    copyright: "Сабина · Будва, Черногория",
+    copyright: "VKS – GROUP DOO",
     toTop: "Наверх",
+  },
+  legal: {
+    privacy: "Политика конфиденциальности",
+    company:
+      "PIB\u00a003544486, ул.\u00a0XVI, локал\u00a07, Будва, Черногория",
+    offer:
+      "Цены на сайте — ориентиры и не являются публичной офертой. Условия фиксируются в договоре.",
   },
 };
 
@@ -407,8 +419,15 @@ export const homeEn: HomeContent = {
     copyEmail: "Copy email",
     copied: "Copied ✓",
     copiedAnnounce: "Email address copied",
-    copyright: "Sabina · Budva, Montenegro",
+    copyright: "VKS – GROUP DOO",
     toTop: "Back to top",
+  },
+  legal: {
+    privacy: "Privacy policy",
+    company:
+      "Tax ID (PIB) 03544486, ul.\u00a0XVI, Lokal br.\u00a07, Budva, Montenegro",
+    offer:
+      "Prices on this website are indicative and do not constitute a binding offer. Terms are set out in the contract.",
   },
 };
 
@@ -555,8 +574,15 @@ export const homeSr: HomeContent = {
     copyEmail: "Kopiraj email",
     copied: "Kopirano ✓",
     copiedAnnounce: "Email adresa je kopirana",
-    copyright: "Sabina · Budva, Crna Gora",
+    copyright: "VKS – GROUP DOO",
     toTop: "Na vrh",
+  },
+  legal: {
+    privacy: "Politika privatnosti",
+    company:
+      "PIB\u00a003544486, ul.\u00a0XVI, lokal br.\u00a07, Budva, Crna Gora",
+    offer:
+      "Cijene na sajtu su orijentacione i ne predstavljaju javnu ponudu. Uslovi se utvrđuju ugovorom.",
   },
 };
 

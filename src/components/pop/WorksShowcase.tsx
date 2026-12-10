@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { LeadForm } from "./LeadForm";
 import { PhoneRow } from "./PhoneRow";
 import { useHome } from "@/lib/useContent";
@@ -54,7 +55,7 @@ const NOTE_PLACES: NotePlace[] = [
 ];
 
 export function WorksShowcase() {
-  const { hero } = useHome();
+  const { hero, legal } = useHome();
   return (
     <section
       id="showcase"
@@ -119,7 +120,15 @@ export function WorksShowcase() {
         <div className="mt-2 flex w-full flex-col items-center gap-4">
           <LeadForm button={hero.button} source="works" />
 
-          <p className="font-lead text-[13px] text-muted">{hero.note}</p>
+          <p className="font-lead text-[13px] text-muted">
+            {hero.note} ·{" "}
+            <Link
+              to="/privacy"
+              className="border-b border-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              {legal.privacy}
+            </Link>
+          </p>
         </div>
       </div>
 

@@ -1,0 +1,28 @@
+/* Шрифты хранятся на самом сайте (пакеты @fontsource), а не грузятся с Google: */
+/* так данные посетителей не передаются третьим лицам. */
+
+/* главная */
+@import "@fontsource/oswald/300";
+@import "@fontsource/oswald/400";
+@import "@fontsource/oswald/500";
+@import "@fontsource/oswald/600";
+@import "@fontsource/geist/400";
+@import "@fontsource/geist/500";
+@import "@fontsource/caveat/400";
+@import "@fontsource/caveat/500";
+@import "@fontsource/inter/400";
+@import "@fontsource/inter/500";
+@import "@fontsource/inter/600";
+
+/* шаблоны */
+@import "@fontsource/manrope/400";
+@import "@fontsource/manrope/500";
+@import "@fontsource/unbounded/600";
+@import "@fontsource/martian-mono/400";
+@import "@fontsource/martian-mono/500";
+@import "@fontsource/big-shoulders-display/700";
+@import "@fontsource/big-shoulders-display/800";
+@import "@fontsource/big-shoulders-display/900";
+@import "@fontsource/young-serif/400";
+@import "@fontsource/work-sans/400";
+@import "@fontsource/work-sans/500";
