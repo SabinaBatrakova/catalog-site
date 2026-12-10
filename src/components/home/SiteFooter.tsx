@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import { contacts, email } from "@/lib/contacts";
-import { homeRu } from "@/content/home";
+import { useHome } from "@/lib/useContent";
 
-const t = homeRu.footer;
 const year = new Date().getFullYear();
 
 const label = "font-display text-xs font-medium uppercase tracking-[0.08em]";
@@ -28,6 +27,7 @@ function CopyIcon() {
 }
 
 export function SiteFooter() {
+  const t = useHome().footer;
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {

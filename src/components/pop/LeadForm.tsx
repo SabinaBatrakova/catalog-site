@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Sticker } from "@/components/ui/Sticker";
+import { useHome } from "@/lib/useContent";
 
 type LeadFormProps = {
   button: string; // текст на кнопке
@@ -12,6 +13,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function LeadForm({ button, source }: LeadFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [active, setActive] = useState(false);
+  const t = useHome().hero.form;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); // не перезагружать страницу
@@ -38,7 +40,7 @@ export function LeadForm({ button, source }: LeadFormProps) {
   if (status === "sent") {
     return (
       <p className="font-hand text-[30px] font-medium leading-none text-ink">
-        Спасибо! Скоро напишу вам.
+        {t.thanks}
       </p>
     );
   }
@@ -61,13 +63,13 @@ export function LeadForm({ button, source }: LeadFormProps) {
             htmlFor={`contact-${source}`}
             className="font-lead text-[14px] text-muted"
           >
-            Куда вам удобно ответить?
+            {t.label}
           </label>
           <input
             id={`contact-${source}`}
             name="contact"
             required
-            placeholder="Telegram или email"
+            placeholder={t.placeholder}
             className="w-full border-b-[1.5px] border-ink bg-transparent pb-2 font-lead text-[18px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
           />
         </div>
@@ -82,14 +84,14 @@ export function LeadForm({ button, source }: LeadFormProps) {
           className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:opacity-60"
         >
           <Sticker tone="accent" shape="a" tilt="-rotate-3" active={active}>
-            {status === "sending" ? "Отправляю…" : button}
+            {status === "sending" ? t.sending : button}
           </Sticker>
         </button>
       </form>
 
       {status === "error" && (
         <p className="font-serif text-[14px] text-accent">
-          Не получилось отправить. Напишите мне в Telegram.
+          {t.error}
         </p>
       )}
     </div>

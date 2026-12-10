@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Sticker } from "@/components/ui/Sticker";
-import { pricingRu } from "@/content/pricing";
+import { usePricing } from "@/lib/useContent";
 import type { PriceItem } from "@/content/pricing";
 import { ServiceShowcase } from "./ServiceShowcase";
 
-const t = pricingRu;
-
 // нет цены → «Индивидуальный расчёт»
 function Price({ value }: { value?: number }) {
+  const t = usePricing();
   if (value === undefined) {
     return (
       <p className="font-display text-[18px] font-semibold uppercase leading-tight text-accent md:text-[20px]">
@@ -17,7 +16,7 @@ function Price({ value }: { value?: number }) {
   }
 
   return (
-    <p className="font-display text-[30px] font-semibold leading-none text-accent md:text-[36px]">
+    <p className="whitespace-nowrap font-display text-[30px] font-semibold leading-none text-accent md:text-[36px]">
       <span className="mr-1.5 align-middle font-lead text-[15px] text-muted">
         {t.pricePrefix}
       </span>
@@ -64,6 +63,7 @@ const LABEL =
   "mb-3 font-display text-[11px] uppercase tracking-[0.08em] text-muted";
 
 function Addons({ text }: { text?: string }) {
+  const t = usePricing();
   if (!text) return null;
   return (
     <div className="mt-6">
@@ -121,6 +121,7 @@ const SUMMARY =
 
 // 01: основные продукты — строка, состав открывается по «+»
 function MainRow({ item }: { item: PriceItem }) {
+  const t = usePricing();
   return (
     <li className="border-t border-line">
       <details className="group">
@@ -187,6 +188,7 @@ function CategoryTitle({
 }
 
 function DownloadLink({ className = "" }: { className?: string }) {
+  const t = usePricing();
   return (
     <a
       href={t.pdfHref}
@@ -201,6 +203,7 @@ function DownloadLink({ className = "" }: { className?: string }) {
 
 // кнопка-наклейка, как «Обсудить проект» на первом экране
 function CtaButton() {
+  const t = usePricing();
   const [active, setActive] = useState(false);
 
   return (
@@ -220,6 +223,7 @@ function CtaButton() {
 }
 
 export function Pricing() {
+  const t = usePricing();
   const [main, ...extras] = t.categories;
 
   return (

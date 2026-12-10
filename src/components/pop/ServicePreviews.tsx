@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLang, type Lang } from "@/lib/lang-context";
 
 // Экраны для планшета в блоке «Не только сайт» (02–04 в «Стоимости»).
 // Каждый экран нарисован в макете 520 × 350 px, а Fit растягивает его
@@ -45,51 +46,126 @@ function Fit({ children }: { children: ReactNode }) {
 
 // ---------- 02 · Веб-приложение: дашборд кофейни ----------
 
+// Тексты превью на трёх языках. Цифры и цвета — общие, ниже.
+type PreviewText = {
+  week: string;
+  demoData: string;
+  kpis: [string, string, string];
+  days: [string, string, string, string, string, string, string];
+  ordersByDay: string;
+  lastOrders: string;
+  channelSite: string;
+  channelCall: string;
+  orders: [string, string, string];
+  statuses: [string, string, string];
+  aiVideo: string;
+  images: string;
+  deploySteps: [string, string][];
+  log: [string, string];
+  published: string;
+  launching: string;
+};
+
+const TEXT: Record<Lang, PreviewText> = {
+  ru: {
+    week: "эта неделя",
+    demoData: "демо-данные",
+    kpis: ["Заказы", "Выручка", "Средний чек"],
+    days: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+    ordersByDay: "Заказы по дням",
+    lastOrders: "Последние заказы",
+    channelSite: "Сайт",
+    channelCall: "Звонок",
+    orders: ["Эфиопия, 250 г", "Мастер-класс × 2", "Колумбия, 1 кг"],
+    statuses: ["Новый", "Оплачен", "Готов"],
+    aiVideo: "AI-видео",
+    images: "Изображения",
+    deploySteps: [
+      ["Домен подключён", "vela-coffee.me"],
+      ["DNS настроен", "A и CNAME записи"],
+      ["SSL-сертификат", "https включён"],
+      ["Сборка и публикация", "автоматически из Git"],
+      ["Проверка доступности", "сайт открывается"],
+    ],
+    log: ["сборка проекта…", "публикация…"],
+    published: "Сайт опубликован",
+    launching: "Запуск…",
+  },
+  en: {
+    week: "this week",
+    demoData: "demo data",
+    kpis: ["Orders", "Revenue", "Average order"],
+    days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    ordersByDay: "Orders by day",
+    lastOrders: "Latest orders",
+    channelSite: "Website",
+    channelCall: "Phone",
+    orders: ["Ethiopia, 250 g", "Workshop × 2", "Colombia, 1 kg"],
+    statuses: ["New", "Paid", "Ready"],
+    aiVideo: "AI video",
+    images: "Images",
+    deploySteps: [
+      ["Domain connected", "vela-coffee.me"],
+      ["DNS configured", "A and CNAME records"],
+      ["SSL certificate", "https enabled"],
+      ["Build and publish", "automatically from Git"],
+      ["Availability check", "site is live"],
+    ],
+    log: ["building project…", "publishing…"],
+    published: "Site published",
+    launching: "Launching…",
+  },
+  sr: {
+    week: "ove sedmice",
+    demoData: "demo podaci",
+    kpis: ["Narudžbe", "Prihod", "Prosječan račun"],
+    days: ["Po", "Ut", "Sr", "Če", "Pe", "Su", "Ne"],
+    ordersByDay: "Narudžbe po danima",
+    lastOrders: "Posljednje narudžbe",
+    channelSite: "Sajt",
+    channelCall: "Poziv",
+    orders: ["Etiopija, 250 g", "Radionica × 2", "Kolumbija, 1 kg"],
+    statuses: ["Nova", "Plaćena", "Spremna"],
+    aiVideo: "AI video",
+    images: "Slike",
+    deploySteps: [
+      ["Domen povezan", "vela-coffee.me"],
+      ["DNS podešen", "A i CNAME zapisi"],
+      ["SSL sertifikat", "https uključen"],
+      ["Izrada i objava", "automatski iz Git-a"],
+      ["Provjera dostupnosti", "sajt se otvara"],
+    ],
+    log: ["izrada projekta…", "objava…"],
+    published: "Sajt objavljen",
+    launching: "Pokretanje…",
+  },
+};
+
+function useText() {
+  const { lang } = useLang();
+  return TEXT[lang];
+}
+
 const KPIS = [
-  { label: "Заказы", value: "128", delta: "+12%" },
-  { label: "Выручка", value: "3 120 €", delta: "+8%" },
-  { label: "Средний чек", value: "24 €", delta: "+3%" },
+  { value: "128", delta: "+12%" },
+  { value: "3 120 €", delta: "+8%" },
+  { value: "24 €", delta: "+3%" },
 ];
 
-const DAYS = [
-  { day: "Пн", value: 42 },
-  { day: "Вт", value: 55 },
-  { day: "Ср", value: 38 },
-  { day: "Чт", value: 68 },
-  { day: "Пт", value: 74 },
-  { day: "Сб", value: 100 },
-  { day: "Вс", value: 82 },
-];
+const DAY_VALUES = [42, 55, 38, 68, 74, 100, 82];
 
+// name: «site» и «call» переводятся, остальные — названия сервисов
 const CHANNELS = [
-  { name: "Сайт", share: 46, color: "#8e1b4a" },
-  { name: "Instagram", share: 28, color: "#c8915a" },
-  { name: "Telegram", share: 18, color: "#6c92a0" },
-  { name: "Звонок", share: 8, color: "#d4d4d4" },
+  { id: "site", name: "", share: 46, color: "#8e1b4a" },
+  { id: "instagram", name: "Instagram", share: 28, color: "#c8915a" },
+  { id: "telegram", name: "Telegram", share: 18, color: "#6c92a0" },
+  { id: "call", name: "", share: 8, color: "#d4d4d4" },
 ];
 
 const ORDERS = [
-  {
-    time: "10:42",
-    item: "Эфиопия, 250 г",
-    channel: "Сайт",
-    sum: "14 €",
-    status: "Новый",
-  },
-  {
-    time: "10:15",
-    item: "Мастер-класс × 2",
-    channel: "Telegram",
-    sum: "50 €",
-    status: "Оплачен",
-  },
-  {
-    time: "09:58",
-    item: "Колумбия, 1 кг",
-    channel: "Instagram",
-    sum: "38 €",
-    status: "Готов",
-  },
+  { time: "10:42", channel: "site", sum: "14 €" },
+  { time: "10:15", channel: "telegram", sum: "50 €" },
+  { time: "09:58", channel: "instagram", sum: "38 €" },
 ];
 
 // conic-gradient для «бублика»: каждый канал — свой сектор
@@ -108,21 +184,30 @@ const cardTitle =
   "text-[8px] font-semibold uppercase tracking-[0.08em] text-muted";
 
 export function DashboardPreview() {
+  const text = useText();
+
+  // название канала на текущем языке
+  const channelName = (id: string) => {
+    if (id === "site") return text.channelSite;
+    if (id === "call") return text.channelCall;
+    return CHANNELS.find((c) => c.id === id)?.name ?? id;
+  };
+
   return (
     <Fit>
       <div className="absolute inset-0 flex flex-col gap-1.5 p-2.5 font-inter text-ink">
         <div className="flex items-baseline justify-between px-0.5">
           <p className="text-[13px]">
-            <b className="font-semibold">Vela</b> · эта неделя
+            <b className="font-semibold">Vela</b> · {text.week}
           </p>
-          <p className="text-[9px] text-muted">демо-данные</p>
+          <p className="text-[9px] text-muted">{text.demoData}</p>
         </div>
 
         {/* показатели */}
         <div className="grid grid-cols-3 gap-1.5">
-          {KPIS.map((k) => (
-            <div key={k.label} className={card}>
-              <p className={cardTitle}>{k.label}</p>
+          {KPIS.map((k, i) => (
+            <div key={k.value} className={card}>
+              <p className={cardTitle}>{text.kpis[i]}</p>
               <p className="mt-0.5 flex items-baseline gap-1.5 text-[16px] font-semibold leading-none">
                 {k.value}
                 <span className="text-[9px] font-medium text-[#3f7d5a]">
@@ -136,11 +221,11 @@ export function DashboardPreview() {
         {/* заказы по дням + каналы */}
         <div className="grid min-h-0 flex-1 grid-cols-[1.6fr_1fr] gap-1.5">
           <div className={`${card} flex min-h-0 flex-col`}>
-            <p className={cardTitle}>Заказы по дням</p>
+            <p className={cardTitle}>{text.ordersByDay}</p>
             <div className="mt-1.5 flex min-h-0 flex-1 items-end justify-between px-1">
-              {DAYS.map(({ day, value }) => (
+              {DAY_VALUES.map((value, i) => (
                 <div
-                  key={day}
+                  key={text.days[i]}
                   className="flex h-full flex-col items-center justify-end gap-1"
                 >
                   <div
@@ -149,7 +234,7 @@ export function DashboardPreview() {
                     }`}
                     style={{ height: `${value}%` }}
                   />
-                  <span className="text-[8px] text-muted">{day}</span>
+                  <span className="text-[8px] text-muted">{text.days[i]}</span>
                 </div>
               ))}
             </div>
@@ -165,12 +250,12 @@ export function DashboardPreview() {
             </div>
             <ul className="flex min-w-0 flex-1 flex-col gap-0.5 text-[9px]">
               {CHANNELS.map((c) => (
-                <li key={c.name} className="flex items-center gap-1">
+                <li key={c.id} className="flex items-center gap-1">
                   <span
                     className="h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ background: c.color }}
                   />
-                  {c.name}
+                  {channelName(c.id)}
                   <span className="ml-auto text-muted">{c.share}%</span>
                 </li>
               ))}
@@ -180,19 +265,19 @@ export function DashboardPreview() {
 
         {/* последние заказы */}
         <div className={card}>
-          <p className={cardTitle}>Последние заказы</p>
+          <p className={cardTitle}>{text.lastOrders}</p>
           <ul className="mt-1 text-[9px]">
-            {ORDERS.map((o) => (
+            {ORDERS.map((o, i) => (
               <li
                 key={o.time}
                 className="grid grid-cols-[34px_1fr_60px_34px_52px] items-center border-t border-[#f1ebe3] py-1 first:border-t-0"
               >
                 <span className="text-muted">{o.time}</span>
-                <span className="truncate">{o.item}</span>
-                <span className="text-muted">{o.channel}</span>
+                <span className="truncate">{text.orders[i]}</span>
+                <span className="text-muted">{channelName(o.channel)}</span>
                 <span className="text-right font-medium">{o.sum}</span>
                 <span className="justify-self-end rounded-full bg-[#f3eee8] px-1.5 py-px text-[8px]">
-                  {o.status}
+                  {text.statuses[i]}
                 </span>
               </li>
             ))}
@@ -213,6 +298,7 @@ const FRAMES = Array.from(
 const STILLS = [FRAMES[0], FRAMES[30], FRAMES[60]];
 
 export function MediaPreview() {
+  const text = useText();
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
@@ -235,7 +321,7 @@ export function MediaPreview() {
             className="h-full w-full object-contain"
           />
           <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-paper">
-            ▶ AI-видео · Kling
+            ▶ {text.aiVideo} · Kling
           </span>
           {/* полоска прогресса */}
           <span className="absolute inset-x-3 bottom-3 h-[3px] overflow-hidden rounded-full bg-[#ebe4da]">
@@ -249,7 +335,7 @@ export function MediaPreview() {
         {/* изображения */}
         <div className="flex w-[130px] flex-col gap-2">
           <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-steel">
-            Изображения
+            {text.images}
           </p>
           {STILLS.map((src, i) => (
             <div
@@ -270,35 +356,32 @@ export function MediaPreview() {
 
 // ---------- 04 · Техническая настройка: запуск сайта ----------
 
-const DEPLOY_STEPS = [
-  { title: "Домен подключён", detail: "vela-coffee.me" },
-  { title: "DNS настроен", detail: "A и CNAME записи" },
-  { title: "SSL-сертификат", detail: "https включён" },
-  { title: "Сборка и публикация", detail: "автоматически из Git" },
-  { title: "Проверка доступности", detail: "сайт открывается" },
-];
-
-const LOG = [
-  "$ git push",
-  "→ сборка проекта…",
-  "✓ build — 2.1 s",
-  "→ публикация…",
-  "✓ vela-coffee.me",
-];
+// сколько шагов в чек-листе запуска (тексты — в TEXT.deploySteps)
+const DEPLOY_COUNT = 5;
 
 export function DeployPreview() {
+  const text = useText();
   const [done, setDone] = useState(0);
+
+  const steps = text.deploySteps.map(([title, detail]) => ({ title, detail }));
+  const log = [
+    "$ git push",
+    `→ ${text.log[0]}`,
+    "✓ build — 2.1 s",
+    `→ ${text.log[1]}`,
+    "✓ vela-coffee.me",
+  ];
 
   useEffect(() => {
     // шаги отмечаются по очереди, потом всё начинается сначала
     const timer = setInterval(
-      () => setDone((n) => (n >= DEPLOY_STEPS.length + 2 ? 0 : n + 1)),
+      () => setDone((n) => (n >= DEPLOY_COUNT + 2 ? 0 : n + 1)),
       700,
     );
     return () => clearInterval(timer);
   }, []);
 
-  const ready = done >= DEPLOY_STEPS.length;
+  const ready = done >= steps.length;
 
   return (
     <Fit>
@@ -317,14 +400,14 @@ export function DeployPreview() {
               ready ? "bg-[#dcf3e3] text-[#1f7a3d]" : "bg-[#f3eee8] text-muted"
             }`}
           >
-            {ready ? "Сайт опубликован" : "Запуск…"}
+            {ready ? text.published : text.launching}
           </span>
         </div>
 
         <div className="mt-3 flex flex-1 gap-3">
           {/* чек-лист */}
           <ul className="flex flex-1 flex-col justify-between rounded-xl bg-paper p-3 shadow-sm">
-            {DEPLOY_STEPS.map((step, i) => {
+            {steps.map((step, i) => {
               const ok = i < done;
               return (
                 <li key={step.title} className="flex items-center gap-2.5">
@@ -352,7 +435,7 @@ export function DeployPreview() {
 
           {/* лог публикации */}
           <div className="flex w-[190px] flex-col gap-1.5 rounded-xl bg-ink p-3 font-mono text-[10px] leading-snug text-paper/80">
-            {LOG.slice(0, Math.min(done + 1, LOG.length)).map((line) => (
+            {log.slice(0, Math.min(done + 1, log.length)).map((line) => (
               <p
                 key={line}
                 className={line.startsWith("✓") ? "text-[#86efac]" : ""}

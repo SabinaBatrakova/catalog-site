@@ -1,20 +1,17 @@
 import { Reveal } from "@/components/home/Reveal";
 import { WordsReveal } from "@/components/home/WordsReveal";
-import { homeRu } from "@/content/home";
+import { useHome } from "@/lib/useContent";
 
-const t = homeRu.about;
-
-const photo = {
-  src: "/sabina-catalog-site.webp",
-  alt: t.photoAlt,
-  caption: t.photoCaption,
-};
+const PHOTO_SRC = "/sabina-catalog-site.webp";
 
 // маленький заголовок: «Основной стек», «Сертификаты», «Мой подход»
 const LABEL =
   "font-display text-xs font-medium uppercase tracking-[0.08em] text-muted";
 
 export function About() {
+  const t = useHome().about;
+  const photo = { src: PHOTO_SRC, alt: t.photoAlt, caption: t.photoCaption };
+
   return (
     <section id="about" className="scroll-mt-16 px-7 py-24 md:py-32">
       <div className="mx-auto max-w-[960px]">

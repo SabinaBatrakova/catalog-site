@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Sticker } from "@/components/ui/Sticker";
 import type { StickerShape, StickerTone } from "@/components/ui/Sticker";
-import { pricingRu } from "@/content/pricing";
+import { usePricing } from "@/lib/useContent";
 import type { PriceCategory } from "@/content/pricing";
 import {
   DashboardPreview,
@@ -9,8 +9,6 @@ import {
   MediaPreview,
 } from "./ServicePreviews";
 import { TabletFrame } from "./TabletFrame";
-
-const t = pricingRu;
 
 // ширина «сцены» для превью на экране планшета
 const PREVIEW_VIEWPORT = 520;
@@ -55,6 +53,7 @@ type CardProps = {
 
 // карточка направления: наведение или нажатие меняет экран планшета
 function CategoryCard({ category, look, active, onSelect }: CardProps) {
+  const t = usePricing();
   const { items } = category;
   // минимальная цена — только среди позиций, где цена указана
   const prices = items.flatMap((item) =>
@@ -176,6 +175,7 @@ export function ServiceShowcase({
 }: {
   categories: PriceCategory[];
 }) {
+  const t = usePricing();
   const [first, ...rest] = categories;
   const [activeNumber, setActiveNumber] = useState(first?.number ?? "");
   if (!first) return null;

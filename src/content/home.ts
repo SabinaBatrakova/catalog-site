@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/lang-context";
+
 export type MenuItem = {
   label: string;
   href: string;
@@ -21,6 +23,11 @@ export type HomeContent = {
     cta: string;
     openMenu: string;
     closeMenu: string;
+    langLabel: string;
+  };
+  seo: {
+    title: string;
+    description: string;
   };
   hero: {
     hello: string;
@@ -30,6 +37,13 @@ export type HomeContent = {
     notes: string[];
     button: string;
     note: string;
+    form: {
+      label: string;
+      placeholder: string;
+      sending: string;
+      thanks: string;
+      error: string;
+    };
     phones: {
       real: string;
       demo: string;
@@ -115,6 +129,12 @@ export const homeRu: HomeContent = {
     cta: "Обсудить проект",
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
+    langLabel: "Язык сайта",
+  },
+  seo: {
+    title: "Sabina — сайты по вашим меркам | Независимый веб-разработчик",
+    description:
+      "Разрабатываю сайты и цифровые инструменты для малого бизнеса и частных специалистов: структура, дизайн, разработка и запуск. Черногория, работаю удалённо.",
   },
   hero: {
     hello: "Привет, я Сабина!",
@@ -128,6 +148,13 @@ export const homeRu: HomeContent = {
     ],
     button: "Обсудить проект",
     note: "Без спама — только ответ на вашу заявку",
+    form: {
+      label: "Куда вам удобно ответить?",
+      placeholder: "Telegram или email",
+      sending: "Отправляю…",
+      thanks: "Спасибо! Скоро напишу вам.",
+      error: "Не получилось отправить. Напишите мне в Telegram.",
+    },
     phones: {
       real: "Реальный проект",
       demo: "Концепт",
@@ -236,4 +263,306 @@ export const homeRu: HomeContent = {
     copyright: "Сабина · Будва, Черногория",
     toTop: "Наверх",
   },
+};
+
+export const homeEn: HomeContent = {
+  header: {
+    menu: [
+      { label: "Works", href: "#works" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "About", href: "#about" },
+      { label: "Contact", href: "#footer" },
+    ],
+    cta: "Discuss a project",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    langLabel: "Site language",
+  },
+  seo: {
+    title: "Sabina — websites made to measure | Independent web developer",
+    description:
+      "Websites and digital tools for small businesses and independent professionals: structure, design, development and launch. Based in Montenegro, working remotely.",
+  },
+  hero: {
+    hello: "Hi, I’m Sabina!",
+    title: "Websites made to measure",
+    lead: "From idea to a working digital product.",
+    text: "I build websites and digital tools for small businesses and independent professionals. I plan the structure, visual style and functionality — from the first idea to the launch of a finished solution.",
+    notes: [
+      "Engineering approach",
+      "No template solutions",
+      "Modern technologies",
+    ],
+    button: "Discuss a project",
+    note: "No spam — just a reply to your request",
+    form: {
+      label: "Where should I reply?",
+      placeholder: "Telegram or email",
+      sending: "Sending…",
+      thanks: "Thank you! I’ll get back to you soon.",
+      error: "Couldn’t send it. Please message me on Telegram.",
+    },
+    phones: {
+      real: "Real project",
+      demo: "Concept",
+      openSite: "View website",
+      openDemo: "View concept",
+      yourLabel: "Your project",
+      yourTitle: "Your business",
+      yourText: "Tell me about your task — we’ll start with a mockup.",
+      yourAction: "Discuss a project",
+    },
+  },
+  services: {
+    eyebrow: "Services",
+    title: "More than a website",
+    pricePrefix: "from",
+    onRequest: "on request",
+    demo: "Demo",
+    extrasTitle: "can be added to a website",
+    extrasMore: "…and other AI solutions for your task.",
+    extrasCta: "Discuss integration",
+    example: "Example with demo data from Vela coffee shop",
+  },
+  works: {
+    eyebrow: "Concepts and projects",
+    title: "Works and prices",
+    intro:
+      "A concept is a ready base for your niche. I adapt it to your business: texts, photos, colors, contacts. The final price depends on the number of pages and features.",
+    columns: {
+      project: "Project",
+      time: "Timeline",
+      languages: "Languages",
+      price: "Price",
+    },
+    pricePrefix: "from",
+    individual: "Custom quote",
+    inProgress: "In progress",
+    soonNote: "coming soon",
+    yourLabel: "Your project",
+    yourTitle: "Your business",
+    yourText: "Leave your contact in the form above — we’ll start with a mockup.",
+    aiNote:
+      "Concept, design and code — Sabina. I use AI tools in development.",
+  },
+  process: {
+    eyebrow: "Process",
+    title: "How I work",
+    intro:
+      "From the first idea to a finished website — step by step, with your approval at every key stage.",
+    steps: [
+      {
+        sticker: "Idea",
+        title: "Understanding the task",
+        text: "We discuss your business, audience and project goals. We decide which pages, features and solutions you really need.",
+      },
+      {
+        sticker: "Design",
+        title: "Structure and visual concept",
+        text: "I plan the site structure, navigation and visual style. I show you the mockup and agree it with you before development starts.",
+      },
+      {
+        sticker: "Development",
+        title: "Build and launch",
+        text: "I build the website, adapt it for smartphones and tablets and test every element. I help connect the domain and hosting and publish the finished site.",
+      },
+    ],
+    after:
+      "After launch I hand over access and a short guide.\nTechnical support and further improvements are agreed separately.",
+  },
+  about: {
+    eyebrow: "An unconventional path into web development",
+    title: "I create websites where ideas meet systems",
+    photoAlt: "Sabina, web developer",
+    photoCaption: "Sabina",
+    paragraphs: [
+      "My name is Sabina. For more than ten years I worked as an environmental engineer in the oil and automotive industries — fields where systems thinking, precision and attention to detail matter most.",
+      "Over time, my interest in technology grew into a new profession. I studied at RS School and earned certificates in JavaScript / Front-end and React.",
+      "Today I independently build web projects with JavaScript, React and TypeScript — from the idea and structure planning to development and publishing the finished website.",
+      "I use AI tools for research, prototyping and testing ideas. They help speed up development, but I make and oversee all decisions on structure, visual concept and implementation myself.",
+    ],
+    stackTitle: "Core stack",
+    stack: ["JavaScript", "TypeScript", "React", "HTML", "CSS"],
+    approachTitle: "My approach",
+    hand: "I combine engineering logic, creative thinking and modern technologies so that your ideas take a working shape.",
+    certificatesTitle: "RS School certificates",
+    certificates: [
+      {
+        title: "JavaScript / Front-end",
+        date: "April 2026",
+        href: "https://app.rs.school/certificate/j17sabbv",
+      },
+      {
+        title: "React",
+        date: "July 2026",
+        href: "https://app.rs.school/certificate/kcdyzo9v",
+      },
+    ],
+  },
+  footer: {
+    eyebrow: "Contact",
+    title: "Every good idea has a next chapter",
+    text: "Tell me a little about your business and how you see your website. I’ll look into the task and suggest the best place to start.",
+    hand: "You don’t need to know every detail in advance. We’ll figure it out together.",
+    copyEmail: "Copy email",
+    copied: "Copied ✓",
+    copiedAnnounce: "Email address copied",
+    copyright: "Sabina · Budva, Montenegro",
+    toTop: "Back to top",
+  },
+};
+
+// Сербский (латиница, иекавский вариант — как пишут в Черногории)
+export const homeSr: HomeContent = {
+  header: {
+    menu: [
+      { label: "Radovi", href: "#works" },
+      { label: "Cijene", href: "#pricing" },
+      { label: "O meni", href: "#about" },
+      { label: "Kontakt", href: "#footer" },
+    ],
+    cta: "Razgovarajmo o projektu",
+    openMenu: "Otvori meni",
+    closeMenu: "Zatvori meni",
+    langLabel: "Jezik sajta",
+  },
+  seo: {
+    title: "Sabina — sajtovi po vašoj mjeri | Nezavisna web developerka",
+    description:
+      "Sajtovi i digitalni alati za mali biznis i samostalne stručnjake: struktura, dizajn, izrada i pokretanje. Crna Gora, radim i na daljinu.",
+  },
+  hero: {
+    hello: "Zdravo, ja sam Sabina!",
+    title: "Sajtovi po vašoj mjeri",
+    lead: "Od ideje — do digitalnog proizvoda koji radi.",
+    text: "Izrađujem sajtove i digitalne alate za mali biznis i samostalne stručnjake. Osmišljavam strukturu, vizuelni stil i funkcionalnost — od prve ideje do pokretanja gotovog rješenja.",
+    notes: [
+      "Inženjerski pristup",
+      "Bez šablonskih rješenja",
+      "Savremene tehnologije",
+    ],
+    button: "Razgovarajmo o projektu",
+    note: "Bez spama — samo odgovor na vaš upit",
+    form: {
+      label: "Gdje da vam odgovorim?",
+      placeholder: "Telegram ili email",
+      sending: "Šaljem…",
+      thanks: "Hvala! Javiću vam se uskoro.",
+      error: "Slanje nije uspjelo. Pišite mi na Telegram.",
+    },
+    phones: {
+      real: "Pravi projekat",
+      demo: "Koncept",
+      openSite: "Pogledaj sajt",
+      openDemo: "Pogledaj koncept",
+      yourLabel: "Vaš projekat",
+      yourTitle: "Vaš biznis",
+      yourText: "Opišite zadatak — počećemo od makete.",
+      yourAction: "Razgovarajmo o projektu",
+    },
+  },
+  services: {
+    eyebrow: "Usluge",
+    title: "Ne samo sajt",
+    pricePrefix: "od",
+    onRequest: "po dogovoru",
+    demo: "Demo",
+    extrasTitle: "može se dodati sajtu",
+    extrasMore: "…i druga AI rješenja za vaš zadatak.",
+    extrasCta: "Dogovorimo povezivanje",
+    example: "Primjer sa demo podacima kafića Vela",
+  },
+  works: {
+    eyebrow: "Koncepti i projekti",
+    title: "Radovi i cijene",
+    intro:
+      "Koncept je gotova osnova za vašu nišu. Prilagođavam ga vašem biznisu: tekstovi, fotografije, boje, kontakti. Konačna cijena zavisi od broja stranica i funkcija.",
+    columns: {
+      project: "Projekat",
+      time: "Rok",
+      languages: "Jezici",
+      price: "Cijena",
+    },
+    pricePrefix: "od",
+    individual: "Po dogovoru",
+    inProgress: "U izradi",
+    soonNote: "uskoro",
+    yourLabel: "Vaš projekat",
+    yourTitle: "Vaš biznis",
+    yourText: "Ostavite kontakt u formi iznad — počećemo od makete.",
+    aiNote:
+      "Koncept, dizajn i kod — Sabina. U radu koristim AI alate.",
+  },
+  process: {
+    eyebrow: "Proces",
+    title: "Kako radim",
+    intro:
+      "Od prve ideje do gotovog sajta — korak po korak, uz dogovor u svakoj važnoj fazi.",
+    steps: [
+      {
+        sticker: "Ideja",
+        title: "Upoznavanje sa zadatkom",
+        text: "Razgovaramo o vašem biznisu, publici i ciljevima projekta. Određujemo koje stranice, funkcije i rješenja su vam zaista potrebni.",
+      },
+      {
+        sticker: "Projektovanje",
+        title: "Struktura i vizuelni koncept",
+        text: "Osmišljavam strukturu sajta, navigaciju i vizuelni stil. Pokazujem vam maketu i usaglašavam je sa vama prije početka izrade.",
+      },
+      {
+        sticker: "Izrada",
+        title: "Izrada i pokretanje",
+        text: "Izrađujem sajt, prilagođavam ga za telefone i tablete i provjeravam rad svih elemenata. Pomažem pri povezivanju domena i hostinga i objavljujem gotov sajt.",
+      },
+    ],
+    after:
+      "Nakon pokretanja predajem pristupe i kratko uputstvo.\nTehnička podrška i dalje dorade dogovaraju se posebno.",
+  },
+  about: {
+    eyebrow: "Nesvakidašnji put u web razvoj",
+    title: "Pravim sajtove u kojima se ideja susreće sa sistemom",
+    photoAlt: "Sabina, web developerka",
+    photoCaption: "Sabina",
+    paragraphs: [
+      "Zovem se Sabina. Više od deset godina radila sam kao inženjerka zaštite životne sredine u naftnoj i automobilskoj industriji — oblastima u kojima su posebno važni sistemsko razmišljanje, preciznost i pažnja prema detaljima.",
+      "Vremenom je interesovanje za tehnologije preraslo u novi profesionalni pravac. Završila sam obuku u RS School i stekla sertifikate iz oblasti JavaScript / Front-end i React.",
+      "Danas samostalno razvijam web projekte u JavaScript, React i TypeScript — od ideje i osmišljavanja strukture do izrade i objave gotovog sajta.",
+      "U radu koristim AI alate za istraživanje, izradu prototipova i provjeru ideja. Oni ubrzavaju razvoj, ali odluke o strukturi, vizuelnom konceptu i realizaciji donosim i kontrolišem sama.",
+    ],
+    stackTitle: "Osnovni stek",
+    stack: ["JavaScript", "TypeScript", "React", "HTML", "CSS"],
+    approachTitle: "Moj pristup",
+    hand: "Spajam inženjersku logiku, kreativno razmišljanje i savremene tehnologije kako bi vaše ideje dobile oblik koji radi.",
+    certificatesTitle: "RS School sertifikati",
+    certificates: [
+      {
+        title: "JavaScript / Front-end",
+        date: "april 2026",
+        href: "https://app.rs.school/certificate/j17sabbv",
+      },
+      {
+        title: "React",
+        date: "jul 2026",
+        href: "https://app.rs.school/certificate/kcdyzo9v",
+      },
+    ],
+  },
+  footer: {
+    eyebrow: "Kontakt",
+    title: "Svaka dobra ideja ima nastavak",
+    text: "Napišite mi nešto o svom biznisu i o tome kakav sajt zamišljate. Proučiću zadatak i predložiti odakle je najbolje početi.",
+    hand: "Ne morate unaprijed znati sve detalje. Zajedno ćemo to riješiti.",
+    copyEmail: "Kopiraj email",
+    copied: "Kopirano ✓",
+    copiedAnnounce: "Email adresa je kopirana",
+    copyright: "Sabina · Budva, Crna Gora",
+    toTop: "Na vrh",
+  },
+};
+
+// все языки — хук useHome() выбирает нужный
+export const home: Record<Lang, HomeContent> = {
+  ru: homeRu,
+  en: homeEn,
+  sr: homeSr,
 };

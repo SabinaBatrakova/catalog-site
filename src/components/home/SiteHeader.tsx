@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { contacts } from "@/lib/contacts";
-import { homeRu } from "@/content/home";
-
-const { menu, cta, openMenu, closeMenu: closeMenuLabel } = homeRu.header;
+import { useHome } from "@/lib/useContent";
+import { LangSwitch } from "./LangSwitch";
 
 export function SiteHeader() {
+  const { menu, cta, openMenu, closeMenu: closeMenuLabel } = useHome().header;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -31,7 +31,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="hidden items-center gap-6 font-display text-xs font-medium uppercase tracking-[0.08em] md:flex">
-        <span>RU · EN · SR</span>
+        <LangSwitch />
         <a
           href={contacts[0].href}
           target="_blank"
@@ -41,6 +41,9 @@ export function SiteHeader() {
           {cta} →
         </a>
       </div>
+
+      {/* на телефоне язык виден сразу, рядом с меню */}
+      <LangSwitch className="mr-4 md:hidden" />
 
       <button
         type="button"
@@ -83,11 +86,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="mt-10 flex justify-end gap-4 font-display text-xs font-medium uppercase tracking-[0.08em]">
-            <span>RU</span>
-            <span className="text-muted">EN</span>
-            <span className="text-muted">SR</span>
-          </div>
+          <LangSwitch className="mt-10 justify-end gap-4" />
         </div>
       )}
     </header>

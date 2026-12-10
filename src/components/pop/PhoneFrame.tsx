@@ -52,14 +52,14 @@ export function PhoneFrame({
           ) : mobileShot ? (
             <img
               src={mobileShot.src}
-              alt={`Скриншот: ${work?.title ?? ""}`}
+              alt=""
               loading="lazy"
               className="h-full w-full object-cover object-top"
             />
           ) : work?.previewSrc ? (
             <iframe
               src={work.previewSrc}
-              title={`Превью: ${work.title}`}
+              title={work.title}
               tabIndex={-1}
               loading="lazy"
               scrolling="no"
@@ -73,7 +73,7 @@ export function PhoneFrame({
           ) : work?.image ? (
             <img
               src={work.image}
-              alt={`Скриншот: ${work.title}`}
+              alt=""
               loading="lazy"
               className="h-full w-full object-cover object-top"
             />

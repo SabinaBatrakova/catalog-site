@@ -66,7 +66,7 @@ export function TabletFrame({
         ) : work?.previewSrc ? (
           <iframe
             src={work.previewSrc}
-            title={`Превью: ${work.title}`}
+            title={work.title}
             tabIndex={-1}
             loading="lazy"
             scrolling="no"
@@ -76,7 +76,7 @@ export function TabletFrame({
         ) : work?.image ? (
           <img
             src={work.image}
-            alt={`Скриншот: ${work.title}`}
+            alt=""
             loading="lazy"
             className="h-full w-full object-cover object-top"
           />

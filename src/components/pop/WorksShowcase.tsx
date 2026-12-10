@@ -1,8 +1,6 @@
 import { LeadForm } from "./LeadForm";
 import { PhoneRow } from "./PhoneRow";
-import { homeRu } from "@/content/home";
-
-const hero = homeRu.hero;
+import { useHome } from "@/lib/useContent";
 
 // пунктирная стрелка «от руки»: смотрит влево или вправо
 function HandArrow({ side }: { side: "left" | "right" }) {
@@ -30,6 +28,7 @@ function HandArrow({ side }: { side: "left" | "right" }) {
 }
 
 function HelloNote({ className = "" }: { className?: string }) {
+  const { hero } = useHome();
   return (
     <p
       className={`items-end gap-1 font-hand text-[34px] font-medium leading-none text-accent ${className}`}
@@ -55,6 +54,7 @@ const NOTE_PLACES: NotePlace[] = [
 ];
 
 export function WorksShowcase() {
+  const { hero } = useHome();
   return (
     <section
       id="showcase"

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import type { StickerShape, StickerTone } from "@/components/ui/Sticker";
-import { homeRu } from "@/content/home";
+import { useHome } from "@/lib/useContent";
 import type { ProcessStep } from "@/content/home";
 
 // оформление карточек по порядку: 1-я, 2-я, 3-я
@@ -29,15 +29,8 @@ const STYLES: StepStyle[] = [
   { tilt: "-rotate-1", tone: "accent", shape: "a", stickerTilt: "-rotate-6" },
 ];
 
-const t = homeRu.process;
-
 // тексты из home.ts + оформление по номеру карточки
 type Step = ProcessStep & StepStyle;
-
-const steps: Step[] = t.steps.map((text, i) => ({
-  ...text,
-  ...STYLES[i % STYLES.length],
-}));
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -91,6 +84,12 @@ function StepCard({ step }: { step: Step }) {
 }
 
 export function Process() {
+  const t = useHome().process;
+  const steps: Step[] = t.steps.map((text, i) => ({
+    ...text,
+    ...STYLES[i % STYLES.length],
+  }));
+
   return (
     <section id="process" className="scroll-mt-16 px-7 py-24 md:py-32">
       <div className="mx-auto max-w-[1100px]">

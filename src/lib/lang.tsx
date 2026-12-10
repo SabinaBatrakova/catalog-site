@@ -3,6 +3,13 @@ import { LangContext, isLang, type Lang } from "./lang-context";
 
 const STORAGE_KEY = "lang";
 
+// что писать в <html lang>: для сербского — латиница, Черногория
+const HTML_LANG: Record<Lang, string> = {
+  ru: "ru",
+  en: "en",
+  sr: "sr-Latn-ME",
+};
+
 // Читаем выбранный язык из localStorage (в try/catch: может быть недоступен).
 function readInitialLang(): Lang {
   try {
@@ -19,7 +26,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   // Сохраняем выбор и обновляем <html lang="...">: важно для доступности и SEO.
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = HTML_LANG[lang];
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {

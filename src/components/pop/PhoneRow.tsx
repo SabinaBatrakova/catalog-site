@@ -1,8 +1,7 @@
-import { getWork } from "@/lib/works";
-import { homeRu } from "@/content/home";
+import { getWork, getWorkText } from "@/lib/works";
+import { useLang } from "@/lib/lang-context";
+import { useHome } from "@/lib/useContent";
 import { PhoneFrame } from "./PhoneFrame";
-
-const t = homeRu.hero.phones;
 
 // id телефона «Ваш проект» в ряду
 const YOUR_ID = "your-project";
@@ -26,6 +25,7 @@ const CARD =
 
 // экран пятого телефона: «скелет» сайта и бордовая наклейка
 function YourScreen() {
+  const t = useHome().hero.phones;
   return (
     <div className="relative h-full w-full bg-white px-3 pt-4">
       <div className="h-2.5 w-3/5 rounded-sm bg-[#e7e7e7]" />
@@ -51,6 +51,7 @@ function YourScreen() {
 
 // телефон «Ваш проект»: ведёт к форме на первом экране
 function YourPhone({ width }: { width: number }) {
+  const t = useHome().hero.phones;
   return (
     <li className="shrink-0 snap-center">
       <a
@@ -91,6 +92,9 @@ function YourPhone({ width }: { width: number }) {
 }
 
 export function PhoneRow() {
+  const { lang } = useLang();
+  const t = useHome().hero.phones;
+
   return (
     <ul
       id="works"
@@ -102,6 +106,7 @@ export function PhoneRow() {
         const work = getWork(id);
         if (!work || work.soon) return null;
 
+        const text = getWorkText(work, lang);
         const isReal = work.kind === "client";
         const action = isReal ? t.openSite : t.openDemo;
 
@@ -111,7 +116,7 @@ export function PhoneRow() {
               href={work.href}
               target={work.external ? "_blank" : undefined}
               rel={work.external ? "noreferrer" : undefined}
-              aria-label={`${work.title} — ${action}`}
+              aria-label={`${text.title} — ${action}`}
               className={LINK}
             >
               <PhoneFrame work={work} width={width} />
@@ -123,10 +128,10 @@ export function PhoneRow() {
                   {isReal ? t.real : t.demo}
                 </span>
                 <p className="mt-2 font-display text-[17px] uppercase leading-tight text-ink">
-                  {work.title}
+                  {text.title}
                 </p>
                 <p className="mt-1 font-lead text-[13px] leading-snug text-muted">
-                  {work.short}
+                  {text.short}
                 </p>
                 <p className="mt-2 font-display text-[12px] uppercase tracking-[0.06em] text-accent">
                   {action} ↗
@@ -141,7 +146,7 @@ export function PhoneRow() {
                   {isReal ? t.real : t.demo}
                 </span>
                 <p className="font-display text-[15px] uppercase text-ink">
-                  {work.title} ↗
+                  {text.title} ↗
                 </p>
               </div>
             </a>

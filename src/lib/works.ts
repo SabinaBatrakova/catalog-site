@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/lang-context";
+
 export type WorkKind = "template" | "client";
 
 export type Package = {
@@ -40,11 +42,28 @@ export type Work = {
   screenshots?: Screenshot[];
   lighthouse?: Lighthouse;
   soon?: boolean; // проект в работе: заглушка вместо сайта, без ссылки
+  // перевод названия и короткого описания (русский — в title / short)
+  translations?: Partial<Record<Lang, WorkText>>;
+};
+
+export type WorkText = {
+  title: string;
+  short: string;
 };
 
 export const works: Work[] = [
   {
     id: "coffee-1",
+    translations: {
+      en: {
+        title: "Coffee shop",
+        short: "Coffee shop website with an interactive coffee machine, menu and coffee bean shop.",
+      },
+      sr: {
+        title: "Kafić",
+        short: "Sajt kafića sa interaktivnim aparatom za kafu, menijem i prodavnicom kafe u zrnu.",
+      },
+    },
     kind: "template",
     title: "Кофейня",
     label: "Шаблон",
@@ -70,6 +89,16 @@ export const works: Work[] = [
   },
   {
     id: "tennis-1",
+    translations: {
+      en: {
+        title: "Tennis coach",
+        short: "Coach website with training programs, rates and online booking.",
+      },
+      sr: {
+        title: "Teniski trener",
+        short: "Sajt trenera sa programima treninga, cijenama i online zakazivanjem.",
+      },
+    },
     kind: "template",
     title: "Тренер по теннису",
     label: "Шаблон",
@@ -94,6 +123,16 @@ export const works: Work[] = [
   },
   {
     id: "rental-1",
+    translations: {
+      en: {
+        title: "Tourism and rentals",
+        short: "Apartments and tours in Montenegro with a catalog in three languages.",
+      },
+      sr: {
+        title: "Turizam i iznajmljivanje",
+        short: "Sajt apartmana i izleta u Crnoj Gori sa katalogom na tri jezika.",
+      },
+    },
     kind: "template",
     title: "Туризм и аренда",
     label: "Шаблон",
@@ -119,6 +158,16 @@ export const works: Work[] = [
   },
   {
     id: "ipodo-expert-lab",
+    translations: {
+      en: {
+        title: "iPODO Expert Lab",
+        short: "Website for an education project with seminar programs and course sign-up.",
+      },
+      sr: {
+        title: "iPODO Expert Lab",
+        short: "Sajt obrazovnog projekta sa programima seminara i prijavom na obuku.",
+      },
+    },
     kind: "client",
     title: "iPODO Expert Lab",
     label: "Реальный проект",
@@ -167,6 +216,13 @@ export const works: Work[] = [
     image: "/works/work-ipodo.webp",
   },
 ];
+
+// название и короткое описание на нужном языке (если перевода нет — русский)
+export function getWorkText(work: Work, lang: Lang): WorkText {
+  return (
+    work.translations?.[lang] ?? { title: work.title, short: work.short }
+  );
+}
 
 export function getWork(id: string) {
   return works.find((work) => work.id === id);
