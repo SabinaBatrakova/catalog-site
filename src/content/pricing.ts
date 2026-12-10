@@ -318,7 +318,7 @@ export const pricingEn: PricingContent = {
       lead: "Main focus",
       items: [
         {
-          name: "Business card site / Landing page",
+          name: "One-page website / Landing page",
           priceFrom: 400,
           audience:
             "For independent professionals, service providers and small businesses.",
@@ -633,7 +633,7 @@ export const pricingSr: PricingContent = {
       title: "Web aplikacije",
       lead: "Jednostavni interaktivni alati",
       sticker: "Alat",
-      example: "Primjer: alat za kafić sa demo podacima",
+      example: "Primjer: alat za pržionicu kafe sa demo podacima",
       items: [
         {
           name: "Mala web aplikacija",
@@ -753,7 +753,7 @@ export const pricingSr: PricingContent = {
   },
   cta: {
     title: "Niste sigurni koja opcija vam odgovara? Opišite zadatak — pomoći ću vam da izaberete.",
-    button: "Razgovarajmo o projektu",
+    button: "Dogovorimo projekat",
   },
 };
 

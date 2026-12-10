@@ -284,7 +284,7 @@ export const homeEn: HomeContent = {
       "Websites and digital tools for small businesses and independent professionals: structure, design, development and launch. Based in Montenegro, working remotely.",
   },
   hero: {
-    hello: "Hi, I’m Sabina!",
+    hello: "Hi, I’m Sabina",
     title: "Websites made to measure",
     lead: "From idea to a working digital product.",
     text: "I build websites and digital tools for small businesses and independent professionals. I plan the structure, visual style and functionality — from the first idea to the launch of a finished solution.",
@@ -401,7 +401,7 @@ export const homeEn: HomeContent = {
   },
   footer: {
     eyebrow: "Contact",
-    title: "Every good idea has a next chapter",
+    title: "Every good idea deserves a next step",
     text: "Tell me a little about your business and how you see your website. I’ll look into the task and suggest the best place to start.",
     hand: "You don’t need to know every detail in advance. We’ll figure it out together.",
     copyEmail: "Copy email",
@@ -421,13 +421,13 @@ export const homeSr: HomeContent = {
       { label: "O meni", href: "#about" },
       { label: "Kontakt", href: "#footer" },
     ],
-    cta: "Razgovarajmo o projektu",
+    cta: "Dogovorimo projekat",
     openMenu: "Otvori meni",
     closeMenu: "Zatvori meni",
     langLabel: "Jezik sajta",
   },
   seo: {
-    title: "Sabina — sajtovi po vašoj mjeri | Nezavisna web developerka",
+    title: "Sabina — sajtovi po vašoj mjeri | Nezavisna web programerka",
     description:
       "Sajtovi i digitalni alati za mali biznis i samostalne stručnjake: struktura, dizajn, izrada i pokretanje. Crna Gora, radim i na daljinu.",
   },
@@ -441,7 +441,7 @@ export const homeSr: HomeContent = {
       "Bez šablonskih rješenja",
       "Savremene tehnologije",
     ],
-    button: "Razgovarajmo o projektu",
+    button: "Dogovorimo projekat",
     note: "Bez spama — samo odgovor na vaš upit",
     form: {
       label: "Gdje da vam odgovorim?",
@@ -451,14 +451,14 @@ export const homeSr: HomeContent = {
       error: "Slanje nije uspjelo. Pišite mi na Telegram.",
     },
     phones: {
-      real: "Pravi projekat",
+      real: "Klijentski projekat",
       demo: "Koncept",
       openSite: "Pogledaj sajt",
       openDemo: "Pogledaj koncept",
       yourLabel: "Vaš projekat",
       yourTitle: "Vaš biznis",
       yourText: "Opišite zadatak — počećemo od makete.",
-      yourAction: "Razgovarajmo o projektu",
+      yourAction: "Dogovorimo projekat",
     },
   },
   services: {
@@ -470,7 +470,7 @@ export const homeSr: HomeContent = {
     extrasTitle: "može se dodati sajtu",
     extrasMore: "…i druga AI rješenja za vaš zadatak.",
     extrasCta: "Dogovorimo povezivanje",
-    example: "Primjer sa demo podacima kafića Vela",
+    example: "Primjer sa demo podacima pržionice Vela",
   },
   works: {
     eyebrow: "Koncepti i projekti",
@@ -521,7 +521,7 @@ export const homeSr: HomeContent = {
   about: {
     eyebrow: "Nesvakidašnji put u web razvoj",
     title: "Pravim sajtove u kojima se ideja susreće sa sistemom",
-    photoAlt: "Sabina, web developerka",
+    photoAlt: "Sabina, web programerka",
     photoCaption: "Sabina",
     paragraphs: [
       "Zovem se Sabina. Više od deset godina radila sam kao inženjerka zaštite životne sredine u naftnoj i automobilskoj industriji — oblastima u kojima su posebno važni sistemsko razmišljanje, preciznost i pažnja prema detaljima.",

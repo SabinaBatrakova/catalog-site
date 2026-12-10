@@ -60,8 +60,8 @@ export const works: Work[] = [
         short: "Coffee shop website with an interactive coffee machine, menu and coffee bean shop.",
       },
       sr: {
-        title: "Kafić",
-        short: "Sajt kafića sa interaktivnim aparatom za kafu, menijem i prodavnicom kafe u zrnu.",
+        title: "Pržionica kafe",
+        short: "Sajt pržionice kafe sa interaktivnim aparatom za kafu, menijem i prodavnicom kafe u zrnu.",
       },
     },
     kind: "template",
