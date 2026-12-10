@@ -42,6 +42,10 @@ export type PricingContent = {
   includesLabel: string;
   addonsLabel: string;
   timeLabel: string;
+  payment: {
+    title: string; // «Оплата и доступы»
+    text: string;
+  };
   download: string;
   pdfHref: string;
   categories: PriceCategory[];
@@ -73,6 +77,10 @@ export const pricingRu: PricingContent = {
   includesLabel: "Что входит",
   addonsLabel: "Дополнительные функции",
   timeLabel: "Срок",
+  payment: {
+    title: "Оплата и доступы",
+    text: "50% до начала работы, 50% после запуска. После полной оплаты домен, хостинг и код оформляются на вас — передаю все доступы.",
+  },
   download: "Скачать прайс PDF",
   pdfHref: "/price/sabina-price-ru.pdf",
   extras: {
@@ -304,6 +312,10 @@ export const pricingEn: PricingContent = {
   includesLabel: "What’s included",
   addonsLabel: "Additional features",
   timeLabel: "Timeline",
+  payment: {
+    title: "Payment and access",
+    text: "50% before work starts, 50% after launch. Once paid in full, the domain, hosting and code are yours — I hand over all access.",
+  },
   download: "Download price list PDF",
   pdfHref: "/price/sabina-price-en.pdf",
   extras: {
@@ -537,6 +549,10 @@ export const pricingSr: PricingContent = {
   includesLabel: "Šta je uključeno",
   addonsLabel: "Dodatne funkcije",
   timeLabel: "Rok",
+  payment: {
+    title: "Plaćanje i pristupi",
+    text: "50% prije početka rada, 50% nakon pokretanja. Nakon pune uplate domen, hosting i kod glase na vas — predajem sve pristupe.",
+  },
   download: "Preuzmi cjenovnik PDF",
   pdfHref: "/price/sabina-price-sr.pdf",
   extras: {

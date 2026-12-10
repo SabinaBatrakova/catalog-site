@@ -152,7 +152,7 @@ export const homeRu: HomeContent = {
       "Современные технологии",
     ],
     button: "Обсудить проект",
-    note: "Без спама — только ответ на вашу заявку",
+    note: "Отвечу в течение 24 часов, без спама",
     form: {
       label: "Куда вам удобно ответить?",
       placeholder: "Telegram или email",
@@ -306,7 +306,7 @@ export const homeEn: HomeContent = {
       "Modern technologies",
     ],
     button: "Discuss a project",
-    note: "No spam — just a reply to your request",
+    note: "I’ll reply within 24 hours, no spam",
     form: {
       label: "Where should I reply?",
       placeholder: "Telegram or email",
@@ -461,7 +461,7 @@ export const homeSr: HomeContent = {
       "Savremene tehnologije",
     ],
     button: "Dogovorimo projekat",
-    note: "Bez spama — samo odgovor na vaš upit",
+    note: "Odgovoriću u roku od 24 sata, bez spama",
     form: {
       label: "Gdje da vam odgovorim?",
       placeholder: "Telegram ili email",

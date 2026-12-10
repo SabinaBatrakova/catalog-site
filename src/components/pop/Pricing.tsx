@@ -291,6 +291,16 @@ export function Pricing() {
               </div>
             ))}
           </div>
+          {/* оплата и доступы — перед итоговой строкой условий */}
+          <div className="mt-7 border-t border-line pt-5">
+            <p className="mb-2 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-accent">
+              {t.payment.title}
+            </p>
+            <p className="font-serif text-[14px] leading-snug text-ink/80">
+              {t.payment.text}
+            </p>
+          </div>
+
           {t.terms.note && (
             <p className="mt-7 font-serif text-[13px] text-muted">
               {t.terms.note}
