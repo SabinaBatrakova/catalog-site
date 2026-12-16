@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { LeadForm } from "./LeadForm";
 import { PhoneRow } from "./PhoneRow";
+import { localePath, useLang } from "@/lib/lang-context";
 import { useHome } from "@/lib/useContent";
 
 // пунктирная стрелка «от руки»: смотрит влево или вправо
@@ -56,6 +57,7 @@ const NOTE_PLACES: NotePlace[] = [
 
 export function WorksShowcase() {
   const { hero, legal } = useHome();
+  const { lang } = useLang();
   return (
     <section
       id="showcase"
@@ -123,7 +125,7 @@ export function WorksShowcase() {
           <p className="font-lead text-[13px] text-muted">
             {hero.note} ·{" "}
             <Link
-              to="/privacy"
+              to={localePath(lang, "/privacy")}
               className="border-b border-muted transition-colors hover:border-accent hover:text-accent"
             >
               {legal.privacy}

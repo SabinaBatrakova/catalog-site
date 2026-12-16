@@ -1,7 +1,9 @@
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import { Link, useParams } from "react-router-dom";
+import { localePath, useLang, type Lang } from "@/lib/lang-context";
 import type { TemplateContent } from "@/lib/types";
 import { contacts } from "@/lib/contacts";
+import { Sticker } from "@/components/ui/Sticker";
 import { Header } from "@/components/blocks/Header";
 import { Hero } from "@/components/blocks/Hero";
 import { ServicesGrid } from "@/components/blocks/ServicesGrid";
@@ -18,6 +20,46 @@ const customPages: Record<string, ComponentType> = {
   "tennis-1": TennisPage,
   "coffee-1": CoffeePage,
 };
+
+// кнопки под шаблоном на языке сайта
+const BAR: Record<Lang, { back: string; order: string }> = {
+  ru: { back: "Каталог", order: "Хочу такой сайт" },
+  en: { back: "Catalog", order: "I want a site like this" },
+  sr: { back: "Katalog", order: "Želim ovakav sajt" },
+};
+
+// кнопки внизу шаблона — в том же стиле, что и на главной
+function TemplateBar() {
+  const { lang } = useLang();
+  const [active, setActive] = useState(false);
+  const t = BAR[lang];
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center gap-3 px-3 *:pointer-events-auto">
+      <Link
+        to={localePath(lang, "/")}
+        onMouseEnter={() => setActive(true)}
+        onMouseLeave={() => setActive(false)}
+        onFocus={() => setActive(true)}
+        onBlur={() => setActive(false)}
+        className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        <Sticker tone="ink" shape="b" tilt="rotate-2" active={active} solid>
+          ← {t.back}
+        </Sticker>
+      </Link>
+      <Sticker
+        href={contacts[0].href}
+        tone="accent"
+        shape="a"
+        tilt="-rotate-3"
+        solid
+      >
+        {t.order}
+      </Sticker>
+    </div>
+  );
+}
 
 export function TemplatePage() {
   const { templateId } = useParams<{ templateId: string }>();
@@ -53,24 +95,7 @@ export function TemplatePage() {
         </>
       )}
 
-      {!isInsideFrame && (
-        <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center gap-3 px-4">
-          <Link
-            to="/"
-            className="rounded-full border bg-white px-5 py-3 text-sm shadow"
-          >
-            ← В каталог
-          </Link>
-          <a
-            href={contacts[0].href}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-black px-5 py-3 text-sm text-white shadow"
-          >
-            Хочу такой сайт
-          </a>
-        </div>
-      )}
+      {!isInsideFrame && <TemplateBar />}
     </div>
   );
 }

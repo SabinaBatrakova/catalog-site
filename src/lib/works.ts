@@ -222,6 +222,7 @@ export const works: Work[] = [
         src: "/works/ipodo-expert-lab-mobile-sr.webp",
         device: "mobile",
         label: "Мобильная версия, SR",
+        lang: "sr",
       },
     ],
   },

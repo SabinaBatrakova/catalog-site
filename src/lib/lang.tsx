@@ -1,17 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { LangContext, isLang, type Lang } from "./lang-context";
+import { useLocation } from "react-router-dom";
+import {
+  HTML_LANG,
+  LangContext,
+  isLang,
+  langFromPath,
+  type Lang,
+} from "./lang-context";
 
 const STORAGE_KEY = "lang";
 
-// что писать в <html lang>: для сербского — латиница, Черногория
-const HTML_LANG: Record<Lang, string> = {
-  ru: "ru",
-  en: "en",
-  sr: "sr-Latn-ME",
-};
-
 // Читаем выбранный язык из localStorage (в try/catch: может быть недоступен).
-function readInitialLang(): Lang {
+function readSavedLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
@@ -21,10 +21,18 @@ function readInitialLang(): Lang {
   return "ru";
 }
 
+// На главной и в политике язык берём из адреса: / — RU, /en — EN, /me — ME.
+// В шаблонах (/templates/...) адрес один, поэтому там язык — сохранённый.
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(readInitialLang);
+  const { pathname } = useLocation();
+  const [saved, setSaved] = useState<Lang>(readSavedLang);
 
-  // Сохраняем выбор и обновляем <html lang="...">: важно для доступности и SEO.
+  const urlLang = langFromPath(pathname);
+  const lang = urlLang ?? saved;
+
+  // запоминаем язык страницы, чтобы шаблон открылся на нём же
+  if (lang !== saved) setSaved(lang);
+
   useEffect(() => {
     document.documentElement.lang = HTML_LANG[lang];
     try {
@@ -35,7 +43,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   return (
-    <LangContext.Provider value={{ lang, setLang }}>
+    <LangContext.Provider value={{ lang, setLang: setSaved }}>
       {children}
     </LangContext.Provider>
   );

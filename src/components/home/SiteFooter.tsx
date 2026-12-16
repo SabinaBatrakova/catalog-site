@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "@/components/home/Reveal";
 import { Sticker } from "@/components/ui/Sticker";
 import { contacts, email } from "@/lib/contacts";
+import { localePath, useLang } from "@/lib/lang-context";
 import { useHome } from "@/lib/useContent";
 
 const year = new Date().getFullYear();
@@ -29,6 +30,7 @@ function CopyIcon() {
 
 export function SiteFooter() {
   const { footer: t, legal } = useHome();
+  const { lang } = useLang();
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -104,7 +106,7 @@ export function SiteFooter() {
 
         <div className="flex shrink-0 items-center gap-6">
           <Link
-            to="/privacy"
+            to={localePath(lang, "/privacy")}
             className={`${label} border-b-[1.5px] border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent`}
           >
             {legal.privacy}

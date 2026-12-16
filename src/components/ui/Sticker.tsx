@@ -58,6 +58,7 @@ type StickerProps = {
   onClick?: () => void;
   icon?: ReactNode;
   active?: boolean;
+  solid?: boolean; // белый фон внутри — если кнопка лежит поверх картинки
 };
 
 export function Sticker({
@@ -69,6 +70,7 @@ export function Sticker({
   onClick,
   icon,
   active = false,
+  solid = false,
 }: StickerProps) {
   const rawId = useId();
   const clipId = `sticker-clip-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -102,7 +104,7 @@ export function Sticker({
 
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className={`pointer-events-none absolute inset-0 overflow-hidden ${solid ? "bg-paper" : ""}`}
         style={{ clipPath: `url(#${clipId})` }}
       >
         <span className="absolute left-1/2 top-1/2 -ml-[200px] -mt-[200px] block h-[400px] w-[400px] rotate-[28deg]">

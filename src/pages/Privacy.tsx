@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { LangSwitch } from "@/components/home/LangSwitch";
 import { PRIVACY_EMAIL } from "@/content/privacy";
+import { localePath, useLang } from "@/lib/lang-context";
 import { useHome, usePrivacy } from "@/lib/useContent";
+import { useSeo } from "@/lib/useSeo";
 
 const label = "font-display text-xs font-medium uppercase tracking-[0.08em]";
 
@@ -32,10 +34,11 @@ export function Privacy() {
   const t = usePrivacy();
   const { legal, footer } = useHome();
 
-  // заголовок вкладки и прокрутка в начало
-  useEffect(() => {
-    document.title = t.seoTitle;
-  }, [t.seoTitle]);
+  const { lang } = useLang();
+
+  useSeo({ title: t.seoTitle, description: t.intro, path: "/privacy" });
+
+  // прокрутка в начало
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -44,7 +47,7 @@ export function Privacy() {
     <div className="min-h-screen bg-paper text-ink">
       <header className="flex items-center justify-between border-b border-line px-6 py-5 md:px-10">
         <Link
-          to="/"
+          to={localePath(lang, "/")}
           className={`${label} transition-colors hover:text-accent`}
         >
           ← {t.back}
