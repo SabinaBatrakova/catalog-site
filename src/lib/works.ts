@@ -12,6 +12,7 @@ export type Screenshot = {
   src: string;
   device: "desktop" | "mobile";
   label: string;
+  lang?: Lang; // если скриншот только для одного языка сайта
 };
 
 export type Lighthouse = {
@@ -80,6 +81,13 @@ export const works: Work[] = [
     href: "/templates/coffee-1",
     external: false,
     previewSrc: "/templates/coffee-1",
+    screenshots: [
+      {
+        src: "/works/coffee-mobile.webp",
+        device: "mobile",
+        label: "Мобильная версия, EN",
+      },
+    ],
     priceFrom: 500, // TODO: твоя цена
     packages: [
       { name: "Шаблон", note: "ваши тексты и фото", price: 500 },
@@ -149,6 +157,26 @@ export const works: Work[] = [
     href: "/templates/rental-1",
     external: false,
     previewSrc: "/templates/rental-1",
+    screenshots: [
+      {
+        src: "/works/rental-mobile-ru.webp",
+        device: "mobile",
+        label: "Мобильная версия, RU",
+        lang: "ru",
+      },
+      {
+        src: "/works/rental-mobile-en.webp",
+        device: "mobile",
+        label: "Мобильная версия, EN",
+        lang: "en",
+      },
+      {
+        src: "/works/rental-mobile-sr.webp",
+        device: "mobile",
+        label: "Мобильная версия, SR",
+        lang: "sr",
+      },
+    ],
     priceFrom: 450, // TODO
     packages: [
       { name: "Шаблон", note: "ваши тексты и фото", price: 450 },

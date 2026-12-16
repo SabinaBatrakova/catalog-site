@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLang } from "@/lib/lang-context";
 import type { Work } from "@/lib/works";
 
 type PhoneFrameProps = {
@@ -22,6 +23,7 @@ export function PhoneFrame({
   width = 240,
   className = "",
 }: PhoneFrameProps) {
+  const { lang } = useLang();
   const height = (width * FRAME_H) / FRAME_W;
   const screenW = (width * SCREEN.width) / 100;
   const screenH = (height * SCREEN.height) / 100;
@@ -29,7 +31,10 @@ export function PhoneFrame({
   const scale = screenW / VIEWPORT;
 
   // мобильный скриншот, если есть — он важнее живого сайта и десктопной картинки
-  const mobileShot = work?.screenshots?.find((s) => s.device === "mobile");
+  // (сначала ищем на языке сайта, иначе берём первый)
+  const mobileShots = work?.screenshots?.filter((s) => s.device === "mobile");
+  const mobileShot =
+    mobileShots?.find((s) => s.lang === lang) ?? mobileShots?.[0];
 
   return (
     <div className={`relative shrink-0 ${className}`} style={{ width, height }}>
