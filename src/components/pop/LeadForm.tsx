@@ -51,11 +51,17 @@ export function LeadForm({ button, source }: LeadFormProps) {
         name="lead"
         method="POST"
         data-netlify="true"
+        data-netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="flex w-full flex-wrap items-end justify-center gap-x-6 gap-y-4"
       >
         <input type="hidden" name="form-name" value="lead" />
         <input type="hidden" name="source" value={source} />
+
+        {/* ловушка для спам-ботов: человек это поле не видит */}
+        <div className="hidden" aria-hidden="true">
+          <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </div>
 
         {/* подпись над полем + само поле */}
         <div className="flex min-w-[220px] flex-1 flex-col gap-1 text-left">
