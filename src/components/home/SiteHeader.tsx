@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 flex min-h-12 items-center justify-end px-7 py-3 transition-colors duration-300 ${
-        scrolled ? "bg-paper/90 backdrop-blur" : "bg-transparent"
+        scrolled && !menuOpen ? "bg-paper/90 backdrop-blur" : "bg-transparent"
       }`}
     >
       <div className="hidden items-center gap-6 font-display text-xs font-medium uppercase tracking-[0.08em] md:flex">

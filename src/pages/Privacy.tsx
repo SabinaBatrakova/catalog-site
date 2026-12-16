@@ -53,7 +53,7 @@ export function Privacy() {
       </header>
 
       <main className="mx-auto max-w-[720px] px-6 py-16 md:py-24">
-        <h1 className="font-display text-[40px] font-semibold uppercase leading-[0.95] md:text-[56px]">
+        <h1 className="font-display text-[7.6vw] font-semibold uppercase leading-[1.05] md:text-[56px]">
           {t.title}
         </h1>
         <p className={`${label} mt-4 text-muted`}>{t.updated}</p>
